@@ -1,27 +1,10 @@
 # Conquer 360 — Apache Configuration (.htaccess)
-# Clean URLs, HTTPS Redirect, Security Headers, GZIP Compression & Browser Caching
+# Clean URLs, Security Headers, GZIP Compression & Browser Caching
+# Note: HTTPS redirect is handled at the StackCP/CDN edge to prevent reverse-proxy redirect loops.
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteBase /
-
-    # Force HTTPS in production (skip on localhost / local dev and reverse proxies like StackCP/Cloudflare)
-    RewriteCond %{HTTPS} !=on
-    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
-    RewriteCond %{HTTP:X-Forwarded-SSL} !on [NC]
-    RewriteCond %{HTTP_HOST} !^localhost [NC]
-    RewriteCond %{HTTP_HOST} !^127\.0\.0\.1 [NC]
-    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-
-    # Trailing slash normalization for clean service URL
-    RewriteRule ^services/branding-agency$ /services/branding-agency/ [R=301,L]
-
-    # Redirect direct .php requests to clean canonical URLs (THE_REQUEST prevents internal rewrite loops)
-    RewriteCond %{THE_REQUEST} \s/+index\.php[\s?] [NC]
-    RewriteRule ^index\.php$ / [R=301,L]
-
-    RewriteCond %{THE_REQUEST} \s/+branding\.php[\s?] [NC]
-    RewriteRule ^branding\.php$ /services/branding-agency/ [R=301,L]
 
     # Clean URLs -> PHP files
     RewriteRule ^services/branding-agency/?$ branding.php [L,QSA]

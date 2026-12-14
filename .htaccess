@@ -1,0 +1,53 @@
+# Conquer 360 — Apache Configuration (.htaccess)
+# Clean URLs, HTTPS Redirect, Security Headers, GZIP Compression & Browser Caching
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Force HTTPS in production (skip on localhost / local dev)
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP_HOST} !^localhost [NC]
+    RewriteCond %{HTTP_HOST} !^127\.0\.0\.1 [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Trailing slash normalization for clean service URL
+    RewriteRule ^services/branding-agency$ /services/branding-agency/ [R=301,L]
+
+    # Clean URLs -> PHP files
+    RewriteRule ^services/branding-agency/?$ branding.php [L,QSA]
+
+    # Remove .php extension if requested directly (optional clean canonical)
+    RewriteCond %{THE_REQUEST} \s/+(index|branding)\.php[\s?] [NC]
+    RewriteRule ^index\.php$ / [R=301,L]
+    RewriteRule ^branding\.php$ /services/branding-agency/ [R=301,L]
+
+    # Route requests to existing files or directories normally
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+</IfModule>
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# GZIP Compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# Browser Caching
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType application/font-woff2 "access plus 1 year"
+</IfModule>

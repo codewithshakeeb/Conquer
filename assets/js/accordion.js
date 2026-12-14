@@ -1,0 +1,49 @@
+/**
+ * Conquer 360 — 5-Step Process Accordion
+ * Exclusive open-one-at-a-time behavior + dynamic left-column preview card sync
+ */
+
+(() => {
+  'use strict';
+
+  const accordion = document.querySelector('[data-accordion]');
+  if (!accordion) return;
+
+  const items = Array.from(accordion.querySelectorAll('[data-accordion-item]'));
+  const previewStep = document.getElementById('process-preview-step');
+  const previewTitle = document.getElementById('process-preview-title');
+  const previewDesc = document.getElementById('process-preview-desc');
+
+  const updatePreview = (item) => {
+    if (previewStep && item.dataset.previewStep) {
+      previewStep.textContent = item.dataset.previewStep;
+    }
+    if (previewTitle && item.dataset.previewTitle) {
+      previewTitle.textContent = item.dataset.previewTitle;
+    }
+    if (previewDesc && item.dataset.previewDesc) {
+      previewDesc.textContent = item.dataset.previewDesc;
+    }
+  };
+
+  items.forEach((item) => {
+    const trigger = item.querySelector('.accordion-trigger');
+    if (!trigger) return;
+
+    trigger.addEventListener('click', () => {
+      const isCurrentlyOpen = item.classList.contains('is-open');
+
+      items.forEach((other) => {
+        other.classList.remove('is-open');
+        const otherBtn = other.querySelector('.accordion-trigger');
+        if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      if (!isCurrentlyOpen) {
+        item.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+        updatePreview(item);
+      }
+    });
+  });
+})();

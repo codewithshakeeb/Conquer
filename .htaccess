@@ -5,8 +5,10 @@
     RewriteEngine On
     RewriteBase /
 
-    # Force HTTPS in production (skip on localhost / local dev)
+    # Force HTTPS in production (skip on localhost / local dev and reverse proxies like StackCP/Cloudflare)
     RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteCond %{HTTP:X-Forwarded-SSL} !on [NC]
     RewriteCond %{HTTP_HOST} !^localhost [NC]
     RewriteCond %{HTTP_HOST} !^127\.0\.0\.1 [NC]
     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
@@ -14,17 +16,15 @@
     # Trailing slash normalization for clean service URL
     RewriteRule ^services/branding-agency$ /services/branding-agency/ [R=301,L]
 
-    # Clean URLs -> PHP files
-    RewriteRule ^services/branding-agency/?$ branding.php [L,QSA]
-
-    # Remove .php extension if requested directly (optional clean canonical)
-    RewriteCond %{THE_REQUEST} \s/+(index|branding)\.php[\s?] [NC]
+    # Redirect direct .php requests to clean canonical URLs (THE_REQUEST prevents internal rewrite loops)
+    RewriteCond %{THE_REQUEST} \s/+index\.php[\s?] [NC]
     RewriteRule ^index\.php$ / [R=301,L]
+
+    RewriteCond %{THE_REQUEST} \s/+branding\.php[\s?] [NC]
     RewriteRule ^branding\.php$ /services/branding-agency/ [R=301,L]
 
-    # Route requests to existing files or directories normally
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
+    # Clean URLs -> PHP files
+    RewriteRule ^services/branding-agency/?$ branding.php [L,QSA]
 </IfModule>
 
 # Security Headers

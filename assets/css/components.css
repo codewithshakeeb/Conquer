@@ -36,7 +36,7 @@
 }
 
 .site-header--overlay .brand-logo {
-  color: var(--color-ink);
+  color: var(--color-white);
 }
 
 .site-header--overlay .site-header__inner {
@@ -48,6 +48,12 @@
 .site-header--overlay .primary-nav__trigger {
   color: var(--color-white);
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+}
+
+.site-header--overlay .mobile-toggle {
+  background-color: var(--color-ink);
+  color: var(--color-white);
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 .site-header--overlay .primary-nav__link:hover,

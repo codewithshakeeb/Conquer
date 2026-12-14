@@ -154,3 +154,35 @@
     }
   }
 })();
+
+// 6. Interactive Category / Industry Filters (Clients, Work, Insights)
+(() => {
+  'use strict';
+
+  const filterGroups = document.querySelectorAll('[data-filter-group]');
+  if (filterGroups.length === 0) return;
+
+  filterGroups.forEach((group) => {
+    const targetName = group.dataset.filterGroup;
+    const buttons = Array.from(group.querySelectorAll('[data-filter-value]'));
+    const items = Array.from(document.querySelectorAll(`[data-filter-list="${targetName}"] [data-filter-item]`));
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const value = btn.dataset.filterValue || 'all';
+
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        items.forEach((item) => {
+          const cats = (item.dataset.category || '').split(',').map((s) => s.trim());
+          const show = value === 'all' || cats.includes(value);
+          item.classList.toggle('is-hidden', !show);
+        });
+      });
+    });
+  });
+})();

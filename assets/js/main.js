@@ -10,7 +10,7 @@
   const header = document.getElementById('site-header');
   if (header) {
     const updateHeader = () => {
-      header.classList.toggle('is-scrolled', window.scrollY > 16);
+      header.classList.toggle('is-scrolled', window.scrollY > 50);
     };
     updateHeader();
     window.addEventListener('scroll', updateHeader, { passive: true });

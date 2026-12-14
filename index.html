@@ -42,7 +42,7 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- START: HEADER PARTIAL -->
-  <header class="site-header" id="site-header">
+  <header class="site-header site-header--overlay" id="site-header">
     <div class="container site-header__inner">
       <a href="/" class="brand-logo" aria-label="Conquer 360 Home">
         <span class="brand-logo__mark" aria-hidden="true"><img src="/assets/images/conquer-logo-white.svg" alt="" width="24" height="24"></span>
@@ -178,9 +178,21 @@
       </div>
 
       <div class="hero-split__right">
-        <p class="hero-split__eyebrow">HELPING COMPANIES AND BRANDS DRIVE</p>
-        <div class="hero-growth" aria-hidden="true">
-          <span>GR</span><span class="hero-growth__o-badge">CONQUER<br>360</span><span>WTH.</span>
+        <video class="hero-bg-video" autoplay muted loop playsinline poster="/assets/images/hero-agency.jpg">
+          <source src="/assets/videos/hero-bg.mp4" type="video/mp4">
+        </video>
+        <div class="hero-split__scrim" aria-hidden="true"></div>
+        <div class="hero-split__content">
+          <div class="hero-eyebrow">HELPING COMPANIES AND BRANDS DRIVE</div>
+          <div class="hero-display-growth" aria-label="GROWTH.">
+            <span>GR</span>
+            <span class="growth-logo-badge" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <path d="M48.2 15.8A23 23 0 1 0 48.2 48.2L40.4 40.4A12 12 0 1 1 40.4 23.6L48.2 15.8Z" fill="#111111"/>
+              </svg>
+            </span>
+            <span>WTH.</span>
+          </div>
         </div>
       </div>
     </section>

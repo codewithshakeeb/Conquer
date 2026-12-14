@@ -1,5 +1,6 @@
 /**
- * Conquer 360 — AJAX Lead Form Validation & Submission
+ * Conquer 360 — Lead Form Validation & Submission
+ * Supports both static staging preview (action="#") and PHP API endpoint.
  */
 
 (() => {
@@ -73,6 +74,27 @@
       return;
     }
 
+    // Honeypot check
+    if ((formData.get('website_url') || '').toString().trim() !== '') {
+      showStatus('success', 'Thank you! Your proposal request has been received.');
+      form.reset();
+      return;
+    }
+
+    const actionUrl = (form.getAttribute('action') || '').trim();
+    const name = (formData.get('name') || '').toString().trim();
+    const service = (formData.get('service') || '').toString().trim();
+
+    // Static staging mode (no backend endpoint configured)
+    if (!actionUrl || actionUrl === '#') {
+      showStatus(
+        'success',
+        `Thanks, ${name}! Your proposal request for ${service} is validated (staging preview).`
+      );
+      form.reset();
+      return;
+    }
+
     const originalLabel = submitBtn ? submitBtn.textContent : 'Send Proposal Request';
     if (submitBtn) {
       submitBtn.disabled = true;
@@ -80,7 +102,7 @@
     }
 
     try {
-      const response = await fetch(form.getAttribute('action') || '/api/submit-lead.php', {
+      const response = await fetch(actionUrl, {
         method: 'POST',
         body: formData,
         headers: {

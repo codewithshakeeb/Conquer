@@ -511,7 +511,109 @@
   font-size: var(--text-xl);
 }
 
-/* Section 9: Partners & Clients Logo Wall */
+/* Section 9: Dark OUR PARTNERS Band + Marquee & Clients Logo Wall */
+.partners-dark-band {
+  background-color: #262629;
+  color: var(--color-white);
+  padding-block: var(--space-section);
+  overflow: hidden;
+}
+
+.partners-dark-band__heading {
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  font-weight: 900;
+  color: var(--color-white);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-4);
+}
+
+.partners-dark-band__lead {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: var(--space-8);
+  max-width: 68ch;
+}
+
+.partners-2col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.975rem;
+  line-height: 1.7;
+  margin-bottom: var(--space-12);
+}
+
+@media (min-width: 768px) {
+  .partners-2col {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-12);
+  }
+}
+
+.partners-marquee {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: var(--space-10);
+  padding-block: var(--space-4);
+  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.partners-marquee__track {
+  display: flex;
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  width: max-content;
+  animation: partners-scroll 28s linear infinite;
+}
+
+.partners-marquee:hover .partners-marquee__track {
+  animation-play-state: paused;
+}
+
+@keyframes partners-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partners-marquee__track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
+}
+
+.partners-marquee__item {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+}
+
+.partners-marquee__item img {
+  height: 36px;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
+  filter: brightness(0) invert(1) opacity(0.55);
+  transition: filter var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+
+.partners-marquee__item:hover img {
+  filter: brightness(0) invert(1) opacity(0.95);
+  transform: scale(1.04);
+}
+
 .logo-wall-row {
   display: flex;
   flex-direction: column;

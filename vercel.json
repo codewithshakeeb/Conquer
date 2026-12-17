@@ -2,19 +2,17 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/about", "destination": "/about.html" },
-    { "source": "/clients", "destination": "/clients.html" },
-    { "source": "/industries", "destination": "/industries.html" },
-    { "source": "/work", "destination": "/work.html" },
-    { "source": "/insights", "destination": "/insights.html" },
-    { "source": "/contact", "destination": "/contact.html" },
-    { "source": "/services", "destination": "/services.html" },
-    { "source": "/services/", "destination": "/services.html" },
-    { "source": "/services/branding-agency", "destination": "/branding.html" },
-    { "source": "/services/web-design", "destination": "/web-design.html" },
-    { "source": "/services/ecommerce", "destination": "/ecommerce.html" },
-    { "source": "/services/development", "destination": "/development.html" },
-    { "source": "/services/digital-marketing", "destination": "/digital-marketing.html" },
-    { "source": "/services/social-media", "destination": "/social-media.html" }
+    { "source": "/services/branding-agency", "destination": "/branding" },
+    { "source": "/services/branding-agency/", "destination": "/branding" },
+    { "source": "/services/web-design", "destination": "/web-design" },
+    { "source": "/services/web-design/", "destination": "/web-design" },
+    { "source": "/services/ecommerce", "destination": "/ecommerce" },
+    { "source": "/services/ecommerce/", "destination": "/ecommerce" },
+    { "source": "/services/development", "destination": "/development" },
+    { "source": "/services/development/", "destination": "/development" },
+    { "source": "/services/digital-marketing", "destination": "/digital-marketing" },
+    { "source": "/services/digital-marketing/", "destination": "/digital-marketing" },
+    { "source": "/services/social-media", "destination": "/social-media" },
+    { "source": "/services/social-media/", "destination": "/social-media" }
   ]
 }

@@ -880,3 +880,166 @@
     font-size: 0.75rem;
   }
 }
+
+/* ==========================================================================
+   Slide-Over Proposal Drawer (Triggered by REQUEST PROPOSAL)
+   ========================================================================== */
+.proposal-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.proposal-drawer.is-open {
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.proposal-drawer__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(15, 15, 18, 0.58);
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.proposal-drawer.is-open .proposal-drawer__backdrop {
+  opacity: 1;
+}
+
+.proposal-drawer__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(100vw, 470px);
+  background-color: #1D1D20;
+  color: var(--color-white);
+  padding: clamp(1.75rem, 4vw, 2.5rem);
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform var(--duration-base) var(--ease-out);
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.proposal-drawer.is-open .proposal-drawer__panel {
+  transform: translateX(0);
+}
+
+.proposal-drawer__close {
+  align-self: flex-end;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: transparent;
+  color: var(--color-white);
+  display: grid;
+  place-items: center;
+  transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+.proposal-drawer__close:hover {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-ink);
+}
+
+.proposal-drawer__title {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 900;
+  color: var(--color-white);
+  line-height: 1.05;
+  margin-bottom: 0.35rem;
+}
+
+.proposal-drawer__sub {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+}
+
+.proposal-drawer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4) var(--space-5);
+}
+
+@media (min-width: 480px) {
+  .proposal-drawer__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.proposal-drawer__input,
+.proposal-drawer__select,
+.proposal-drawer__textarea {
+  width: 100%;
+  padding: 0.55rem 0;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.42);
+  background: transparent;
+  color: var(--color-white);
+  font-size: 0.9rem;
+}
+
+.proposal-drawer__select option {
+  background-color: #1D1D20;
+  color: var(--color-white);
+}
+
+.proposal-drawer__input::placeholder,
+.proposal-drawer__textarea::placeholder {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.proposal-drawer__input:focus,
+.proposal-drawer__select:focus,
+.proposal-drawer__textarea:focus {
+  outline: none;
+  border-bottom-color: var(--color-primary);
+}
+
+.proposal-drawer__checks-title {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 800;
+  color: var(--color-white);
+  margin: var(--space-2) 0 var(--space-3);
+}
+
+.proposal-drawer__checks {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+}
+
+.proposal-drawer__check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.88);
+  cursor: pointer;
+}
+
+.proposal-drawer__check input {
+  accent-color: var(--color-primary);
+}
+
+.proposal-drawer__footer-info {
+  text-align: center;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.proposal-drawer__footer-info a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}

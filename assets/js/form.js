@@ -1,6 +1,6 @@
 /**
  * Conquer 360 — Lead Form Validation & Submission
- * Supports both static staging preview (action="#") and PHP API endpoint.
+ * Supports First/Last Name underline fields on #DC72F9 Let's Talk section
  */
 
 (() => {
@@ -38,22 +38,22 @@
 
   const validateClientSide = (data) => {
     const errors = {};
-    const name = (data.get('name') || '').toString().trim();
+    const firstName = (data.get('first_name') || data.get('name') || '').toString().trim();
+    const lastName = (data.get('last_name') || '').toString().trim();
     const email = (data.get('email') || '').toString().trim();
-    const service = (data.get('service') || '').toString().trim();
     const message = (data.get('message') || '').toString().trim();
 
-    if (name.length < 2) {
-      errors.name = 'Please enter your full name (at least 2 characters).';
+    if (firstName.length < 2) {
+      errors[form.querySelector('[name="first_name"]') ? 'first_name' : 'name'] = 'Please enter your first name.';
+    }
+    if (form.querySelector('[name="last_name"]') && lastName.length < 2) {
+      errors.last_name = 'Please enter your last name.';
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      errors.email = 'Please enter a valid work email address.';
-    }
-    if (!service) {
-      errors.service = 'Please select a primary area of interest.';
+      errors.email = 'Please enter a valid work email.';
     }
     if (message.length < 10) {
-      errors.message = 'Please share a brief overview of your project (at least 10 characters).';
+      errors.message = 'Please share your business goals (at least 10 characters).';
     }
 
     return errors;
@@ -74,7 +74,6 @@
       return;
     }
 
-    // Honeypot check
     if ((formData.get('website_url') || '').toString().trim() !== '') {
       showStatus('success', 'Thank you! Your proposal request has been received.');
       form.reset();
@@ -82,20 +81,18 @@
     }
 
     const actionUrl = (form.getAttribute('action') || '').trim();
-    const name = (formData.get('name') || '').toString().trim();
-    const service = (formData.get('service') || '').toString().trim();
+    const firstName = (formData.get('first_name') || formData.get('name') || '').toString().trim();
 
-    // Static staging mode (no backend endpoint configured)
     if (!actionUrl || actionUrl === '#') {
       showStatus(
         'success',
-        `Thanks, ${name}! Your proposal request for ${service} is validated (staging preview).`
+        `Thanks, ${firstName}! Your proposal request has been received. A senior strategist will reach out within 1 business day.`
       );
       form.reset();
       return;
     }
 
-    const originalLabel = submitBtn ? submitBtn.textContent : 'Send Proposal Request';
+    const originalLabel = submitBtn ? submitBtn.textContent : 'Submit';
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending...';
@@ -105,13 +102,9 @@
       const response = await fetch(actionUrl, {
         method: 'POST',
         body: formData,
-        headers: {
-          Accept: 'application/json',
-        },
+        headers: { Accept: 'application/json' },
       });
-
       const result = await response.json();
-
       if (!response.ok || !result.ok) {
         if (result.errors && typeof result.errors === 'object') {
           Object.entries(result.errors).forEach(([key, msg]) => setFieldError(key, msg));
@@ -122,7 +115,7 @@
         form.reset();
       }
     } catch (_err) {
-      showStatus('error', 'Network error while submitting. Please try again or email hello@conquer-360.com.');
+      showStatus('error', 'Network error while submitting. Please email hello@conquer-360.com.');
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;

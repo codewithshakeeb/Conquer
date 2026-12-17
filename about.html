@@ -219,52 +219,73 @@
 
     <!-- START: CONTACT FORM PARTIAL -->
     <section class="section lead-section" id="lets-talk" aria-labelledby="lets-talk-heading">
+      <div class="lead-section__watermark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <path d="M48.2 15.8A23 23 0 1 0 48.2 48.2L40.4 40.4A12 12 0 1 1 40.4 23.6L48.2 15.8Z" fill="#111111"/>
+        </svg>
+      </div>
       <div class="container lead-grid">
         <div>
-          <span class="eyebrow">Start Your Project</span>
-          <h2 class="section-heading" id="lets-talk-heading">Let's Talk.</h2>
-          <p class="section-lead">Ready to build a brand and digital platform that outperforms your category? Tell us about your goals.</p>
+          <h2 class="lead-display-heading" id="lets-talk-heading">Let&rsquo;s<br>Talk.</h2>
         </div>
+
         <div class="lead-form-card">
           <form class="lead-form lead-form--2col" id="conquer-lead-form" action="#" method="POST" novalidate>
             <div class="form-honeypot" aria-hidden="true">
               <label for="website_url">Leave this field empty</label>
               <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
             </div>
+
             <div class="form-field">
-              <label class="form-label" for="lead-name">Full Name *</label>
-              <input class="form-input" type="text" id="lead-name" name="name" required autocomplete="name" placeholder="Alex Morgan">
-              <span class="form-error" data-error-for="name" aria-live="polite"></span>
+              <label class="sr-only" for="lead-first-name">First Name *</label>
+              <input class="form-input" type="text" id="lead-first-name" name="first_name" required autocomplete="given-name" placeholder="First Name *">
+              <span class="form-error" data-error-for="first_name" aria-live="polite"></span>
             </div>
+
             <div class="form-field">
-              <label class="form-label" for="lead-email">Work Email *</label>
-              <input class="form-input" type="email" id="lead-email" name="email" required autocomplete="email" placeholder="alex@company.com">
-              <span class="form-error" data-error-for="email" aria-live="polite"></span>
+              <label class="sr-only" for="lead-last-name">Last Name *</label>
+              <input class="form-input" type="text" id="lead-last-name" name="last_name" required autocomplete="family-name" placeholder="Last Name *">
+              <span class="form-error" data-error-for="last_name" aria-live="polite"></span>
             </div>
+
             <div class="form-field">
-              <label class="form-label" for="lead-company">Company / Organization</label>
-              <input class="form-input" type="text" id="lead-company" name="company" autocomplete="organization" placeholder="Acme Corp">
+              <label class="sr-only" for="lead-job-title">Job Title *</label>
+              <input class="form-input" type="text" id="lead-job-title" name="job_title" autocomplete="organization-title" placeholder="Job Title *">
+              <span class="form-error" data-error-for="job_title" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field">
+              <label class="sr-only" for="lead-company">Company *</label>
+              <input class="form-input" type="text" id="lead-company" name="company" autocomplete="organization" placeholder="Company *">
               <span class="form-error" data-error-for="company" aria-live="polite"></span>
             </div>
+
             <div class="form-field">
-              <label class="form-label" for="lead-service">Primary Interest *</label>
-              <select class="form-select" id="lead-service" name="service" required>
-                <option value="Web Design &amp; Development" selected>Web Design &amp; Development</option>
-                <option value="Branding &amp; Visual Identity">Branding &amp; Visual Identity</option>
-                <option value="SEO &amp; AI Search (GEO)">SEO &amp; AI Search (GEO)</option>
-                <option value="Digital Marketing &amp; Paid Media">Digital Marketing &amp; Paid Media</option>
-                <option value="E-Commerce Architecture">E-Commerce Architecture</option>
-              </select>
-              <span class="form-error" data-error-for="service" aria-live="polite"></span>
+              <label class="sr-only" for="lead-email">Email *</label>
+              <input class="form-input" type="email" id="lead-email" name="email" required autocomplete="email" placeholder="Email *">
+              <span class="form-error" data-error-for="email" aria-live="polite"></span>
             </div>
+
+            <div class="form-field">
+              <label class="sr-only" for="lead-phone">Phone *</label>
+              <input class="form-input" type="tel" id="lead-phone" name="phone" autocomplete="tel" placeholder="Phone *">
+              <span class="form-error" data-error-for="phone" aria-live="polite"></span>
+            </div>
+
             <div class="form-field form-field--full">
-              <label class="form-label" for="lead-message">Project Goals &amp; Timeline *</label>
-              <textarea class="form-textarea" id="lead-message" name="message" rows="4" required placeholder="Tell us about your business goals, target audience, and timeline..."></textarea>
+              <label class="sr-only" for="lead-message">What are your business goals? *</label>
+              <textarea class="form-textarea" id="lead-message" name="message" rows="2" required placeholder="What are your business goals? *"></textarea>
               <span class="form-error" data-error-for="message" aria-live="polite"></span>
             </div>
+
+            <p class="form-legal">
+              By clicking submit, you agree to the processing of your data as described in our <a href="/contact">Privacy Policy</a>.
+            </p>
+
             <div class="form-field form-field--full">
-              <button type="submit" class="btn btn--primary" id="lead-submit-btn">Send Proposal Request</button>
+              <button type="submit" class="btn btn--submit-white" id="lead-submit-btn">Submit</button>
             </div>
+
             <div class="form-status" id="lead-form-status" role="status" aria-live="polite"></div>
           </form>
         </div>

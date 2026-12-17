@@ -84,8 +84,12 @@
     });
   }
 
-  // 4. Services Overview Interactive Tab Cards
+  // 4. Services Overview Interactive Tab Cards + Detail Panel Sync
   const serviceTabs = document.querySelectorAll('[data-service-tab]');
+  const detailTitle = document.getElementById('service-detail-title');
+  const detailCopy = document.getElementById('service-detail-copy');
+  const detailCta = document.getElementById('service-detail-cta');
+
   if (serviceTabs.length > 0) {
     serviceTabs.forEach((tab) => {
       tab.addEventListener('click', () => {
@@ -95,6 +99,19 @@
         });
         tab.classList.add('is-active');
         tab.setAttribute('aria-selected', 'true');
+
+        if (detailTitle && tab.dataset.detailTitle) {
+          detailTitle.textContent = tab.dataset.detailTitle;
+        }
+        if (detailCopy && tab.dataset.detailCopy) {
+          detailCopy.textContent = tab.dataset.detailCopy;
+        }
+        if (detailCta && tab.dataset.detailHref) {
+          detailCta.setAttribute('href', tab.dataset.detailHref);
+          if (tab.dataset.detailCta) {
+            detailCta.textContent = `${tab.dataset.detailCta} →`;
+          }
+        }
       });
     });
   }

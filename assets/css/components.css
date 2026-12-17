@@ -64,33 +64,40 @@
 }
 
 .site-header--overlay.is-scrolled {
-  background-color: rgba(15, 15, 18, 0.94);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom-color: rgba(255, 255, 255, 0.1);
-  box-shadow: var(--shadow-md);
+  background-color: var(--color-white);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
+  border-radius: 0 0 24px 24px;
+  box-shadow: 0 10px 30px rgba(17, 17, 17, 0.1);
 }
 
 .site-header--overlay.is-scrolled .brand-logo {
-  color: var(--color-white);
+  color: var(--color-primary-dark);
 }
 
 .site-header--overlay.is-scrolled .brand-logo__mark {
-  background-color: transparent;
-  padding: 2px;
+  background-color: var(--color-primary);
+  padding: 7px;
 }
 
 .site-header--overlay.is-scrolled .primary-nav__link,
 .site-header--overlay.is-scrolled .primary-nav__trigger {
-  color: var(--color-white);
+  color: var(--color-ink);
   text-shadow: none;
 }
 
 .site-header--overlay.is-scrolled .primary-nav__link:hover,
 .site-header--overlay.is-scrolled .primary-nav__trigger:hover,
 .site-header--overlay.is-scrolled .primary-nav__trigger[aria-expanded="true"] {
-  background-color: rgba(220, 114, 249, 0.18);
-  color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+}
+
+.site-header--overlay.is-scrolled .mobile-toggle {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  border-color: var(--color-border);
 }
 
 .site-header__inner {

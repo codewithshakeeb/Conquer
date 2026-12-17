@@ -22,16 +22,16 @@
 .hero-split__left {
   background-color: var(--color-primary);
   color: var(--color-white);
-  padding: 104px clamp(1.5rem, 4vw, 3.25rem) clamp(2.5rem, 5vw, 4rem);
+  padding: 104px clamp(1.5rem, 3.5vw, 3rem) clamp(2.5rem, 5vw, 4rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: var(--space-6);
+  gap: var(--space-5);
 }
 
 @media (min-width: 1024px) {
   .hero-split__left {
-    padding-top: 120px;
+    padding-top: 108px;
   }
 }
 
@@ -49,11 +49,14 @@
 
 .hero-split__right {
   position: relative;
-  min-height: 440px;
+  min-height: 460px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
   padding: clamp(2.5rem, 6vw, 5rem);
+  padding-top: clamp(5rem, 12vh, 8rem);
   background-color: var(--color-dark-bg);
   background-image: url('../images/hero-cityscape.jpg');
   background-size: cover;
@@ -86,23 +89,26 @@
 
 .hero-eyebrow {
   font-family: var(--font-display);
-  font-size: clamp(0.75rem, 1.1vw, 0.9rem);
+  font-size: clamp(0.78rem, 1.1vw, 0.95rem);
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.9);
+  color: #FFFFFF;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
   margin-bottom: var(--space-3);
 }
 
 .hero-display-growth {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   font-family: var(--font-display);
   font-size: clamp(3.15rem, 8.5vw, 7.8rem);
   font-weight: 900;
   line-height: 0.92;
   color: #FFFFFF;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
 }
 
 .growth-logo-badge {

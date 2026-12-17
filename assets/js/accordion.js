@@ -1,6 +1,6 @@
 /**
  * Conquer 360 — 5-Step Process Accordion
- * Exclusive open-one-at-a-time behavior + dynamic left-column preview card sync
+ * Exclusive open-one-at-a-time behavior + dynamic left-column preview card & image sync
  */
 
 (() => {
@@ -13,6 +13,7 @@
   const previewStep = document.getElementById('process-preview-step');
   const previewTitle = document.getElementById('process-preview-title');
   const previewDesc = document.getElementById('process-preview-desc');
+  const previewImg = document.getElementById('process-preview-img');
 
   const updatePreview = (item) => {
     if (previewStep && item.dataset.previewStep) {
@@ -23,6 +24,14 @@
     }
     if (previewDesc && item.dataset.previewDesc) {
       previewDesc.textContent = item.dataset.previewDesc;
+    }
+    if (previewImg && item.dataset.previewImg) {
+      previewImg.style.opacity = '0.35';
+      window.setTimeout(() => {
+        previewImg.src = item.dataset.previewImg;
+        previewImg.alt = item.dataset.previewTitle || 'Process stage preview';
+        previewImg.style.opacity = '1';
+      }, 120);
     }
   };
 

@@ -1,7 +1,7 @@
 /**
  * Conquer 360 — Branding Page Carousels
  * 1. Strategy & Identity Horizontal Slider
- * 2. Our Process Circular Carousel with dot pagination
+ * 2. Our Process Circular Carousel with photography & dot pagination
  */
 
 (() => {
@@ -52,32 +52,38 @@
         num: '01',
         title: 'Brand Strategy Workshop',
         desc: 'Aligning leadership on culture, unique value proposition, target buyers, and measurable brand KPIs.',
+        img: '/assets/images/process-01.jpg',
       },
       {
         num: '02',
         title: 'Research & Positioning',
         desc: 'Auditing competitors, interviewing customers, and locking in a differentiated messaging matrix.',
+        img: '/assets/images/workshop-01.jpg',
       },
       {
         num: '03',
         title: 'Identity Concepts',
         desc: 'Exploring distinct visual territories, logo systems, typography pairings, and color direction.',
+        img: '/assets/images/process-03.jpg',
       },
       {
         num: '04',
         title: 'System & Guidelines',
         desc: 'Codifying every logo rule, color token, and layout template into an actionable Brand Book.',
+        img: '/assets/images/brand-guidelines-book.jpg',
       },
       {
         num: '05',
         title: 'Launch & Rollout',
         desc: 'Equipping your marketing, sales, and web teams with production assets for a cohesive market debut.',
+        img: '/assets/images/process-05.jpg',
       },
     ];
 
     const numEl = processCarousel.querySelector('[data-process-step-num]');
     const titleEl = processCarousel.querySelector('[data-process-step-title]');
     const descEl = processCarousel.querySelector('[data-process-step-desc]');
+    const imgEl = processCarousel.querySelector('[data-process-step-img]');
     const prevBtn = processCarousel.querySelector('[data-process-prev]');
     const nextBtn = processCarousel.querySelector('[data-process-next]');
     const dots = Array.from(document.querySelectorAll('[data-process-dot]'));
@@ -91,6 +97,10 @@
       if (numEl) numEl.textContent = step.num;
       if (titleEl) titleEl.textContent = step.title;
       if (descEl) descEl.textContent = step.desc;
+      if (imgEl && step.img) {
+        imgEl.src = step.img;
+        imgEl.alt = step.title;
+      }
 
       dots.forEach((dot, idx) => {
         const isActive = idx === activeStep;

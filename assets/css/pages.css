@@ -1916,3 +1916,199 @@
   color: var(--color-ink);
   text-transform: uppercase;
 }
+
+/* ==========================================================================
+   SERVICE INTERNAL PAGES — Lounge Lizard Service Page Layout Parity
+   ========================================================================== */
+
+.service-split-hero {
+  position: relative;
+  min-height: 560px;
+  padding-top: calc(var(--header-height) + var(--space-12));
+  padding-bottom: var(--space-16);
+  display: flex;
+  align-items: center;
+  background-color: var(--color-dark-bg);
+  color: var(--color-white);
+  overflow: hidden;
+}
+
+.service-split-hero__bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  object-fit: cover;
+  opacity: 0.42;
+  z-index: 0;
+}
+
+@media (min-width: 960px) {
+  .service-split-hero__bg {
+    width: 62%;
+    opacity: 0.65;
+  }
+}
+
+.service-split-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0F0F12 36%, rgba(15, 15, 18, 0.72) 68%, rgba(15, 15, 18, 0.35) 100%);
+  z-index: 1;
+}
+
+.service-split-hero__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+}
+
+.split-50-50 {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 960px) {
+  .split-50-50 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.split-50-50__primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding: clamp(3rem, 6vw, 5.5rem) clamp(1.5rem, 5vw, 4.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-5);
+}
+
+.split-50-50__primary h2 {
+  color: var(--color-white);
+  font-size: clamp(2rem, 3.4vw, 2.85rem);
+  text-transform: uppercase;
+}
+
+.split-50-50__dark {
+  background-color: #1A1A1F;
+  color: var(--color-white);
+  padding: clamp(3rem, 6vw, 5.5rem) clamp(1.5rem, 5vw, 4.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-6);
+}
+
+.split-50-50__dark h2 {
+  color: var(--color-white);
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  text-transform: uppercase;
+}
+
+.split-50-50__light {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  padding: clamp(3rem, 6vw, 5.5rem) clamp(1.5rem, 5vw, 4.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-6);
+}
+
+.principles-2x2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 540px) {
+  .principles-2x2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.principle-item__label {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.35rem;
+}
+
+.principle-item__text {
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+}
+
+.service-decisions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  margin-top: var(--space-10);
+}
+
+@media (min-width: 640px) {
+  .service-decisions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .service-decisions-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.decision-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.decision-card__media {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background-color: var(--color-dark-bg);
+  box-shadow: var(--shadow-sm);
+}
+
+.decision-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.decision-card:hover .decision-card__media img {
+  transform: scale(1.04);
+}
+
+.decision-card__title {
+  font-size: var(--text-xl);
+  margin-top: var(--space-1);
+}
+
+.decision-card__copy {
+  font-size: var(--text-sm);
+  color: var(--color-body);
+  margin: 0;
+}
+
+.experience-stats-pill {
+  margin-top: var(--space-10);
+  padding: var(--space-8) clamp(1.5rem, 5vw, 4rem);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-dark-surface);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: var(--space-8);
+  text-align: center;
+}

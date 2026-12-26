@@ -224,6 +224,10 @@
   color: rgba(255, 255, 255, 0.84);
 }
 
+.service-detail-panel .btn--primary {
+  border-color: rgba(181, 132, 238, 0.45);
+}
+
 /* Section 4: Agency Story + Featured Case Study Split */
 .story-split {
   display: grid;

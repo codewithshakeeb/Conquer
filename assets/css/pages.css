@@ -115,7 +115,7 @@
   width: 1.05em;
   height: 1.05em;
   border-radius: 50%;
-  background: #DC72F9;
+  background: #340e59;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -285,7 +285,7 @@
   padding: 0.45rem 1rem;
   border-radius: var(--radius-pill);
   background-color: var(--color-primary);
-  color: var(--color-ink);
+  color: var(--color-white);
   font-family: var(--font-display);
   font-size: var(--text-sm);
   font-weight: 800;
@@ -356,7 +356,7 @@
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-primary);
+  color: var(--color-primary-light);
 }
 
 .process-preview-card__title {
@@ -433,7 +433,7 @@
   font-family: var(--font-display);
   font-size: clamp(2rem, 3vw, 2.75rem);
   font-weight: 800;
-  color: var(--color-primary);
+  color: var(--color-primary-light);
   line-height: 1.05;
   margin-bottom: var(--space-2);
   font-variant-numeric: tabular-nums;
@@ -498,7 +498,7 @@
   height: 24px;
   border-radius: 50%;
   background-color: var(--color-primary);
-  color: var(--color-ink);
+  color: var(--color-white);
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -595,7 +595,7 @@
   font-family: var(--font-display);
   font-size: clamp(1rem, 1.4vw, 1.15rem);
   font-weight: 700;
-  color: var(--color-primary);
+  color: var(--color-primary-light);
   margin-bottom: var(--space-8);
   max-width: 68ch;
 }
@@ -764,7 +764,7 @@
   width: 460px;
   height: 460px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(220, 114, 249, 0.25) 0%, rgba(220, 114, 249, 0) 70%);
+  background: radial-gradient(circle, rgba(181, 132, 238, 0.22) 0%, rgba(52, 14, 89, 0) 70%);
   pointer-events: none;
 }
 
@@ -843,7 +843,7 @@
   padding: var(--space-8);
   border-radius: var(--radius-lg);
   background-color: var(--color-primary);
-  color: var(--color-ink);
+  color: var(--color-white);
   font-family: var(--font-display);
   font-weight: 800;
   font-size: var(--text-xl);
@@ -943,7 +943,7 @@
   padding: 0.4rem 1rem;
   border-radius: var(--radius-pill);
   background-color: var(--color-primary);
-  color: var(--color-ink);
+  color: var(--color-white);
   font-family: var(--font-display);
   font-size: var(--text-xs);
   font-weight: 800;
@@ -1085,7 +1085,7 @@
 }
 
 .comparison-card--highlight li::before {
-  color: var(--color-primary);
+  color: var(--color-primary-light);
 }
 
 /* Section 8: Execution + Trust Badges & Stats */
@@ -1193,7 +1193,7 @@
 .filter-pill[aria-pressed="true"] {
   background-color: var(--color-primary);
   border-color: var(--color-primary);
-  color: var(--color-ink);
+  color: var(--color-white);
 }
 
 [data-filter-item].is-hidden {
@@ -1291,7 +1291,7 @@
   padding: 0.45rem 0.95rem;
   border-radius: var(--radius-pill);
   background-color: var(--color-primary);
-  color: var(--color-ink);
+  color: var(--color-white);
   font-family: var(--font-display);
   font-size: var(--text-xs);
   font-weight: 800;
@@ -2033,7 +2033,7 @@
   font-family: var(--font-display);
   font-size: var(--text-sm);
   font-weight: 800;
-  color: var(--color-primary);
+  color: var(--color-primary-light);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   margin-bottom: 0.35rem;
@@ -2154,7 +2154,7 @@
   height: 96px;
   border-radius: 50%;
   background-color: var(--color-primary);
-  color: var(--color-ink);
+  color: var(--color-white);
   display: flex;
   flex-direction: column;
   align-items: center;

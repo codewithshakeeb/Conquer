@@ -196,8 +196,8 @@
 .primary-nav__trigger:hover,
 .primary-nav__link[aria-current="page"],
 .primary-nav__trigger[aria-expanded="true"] {
-  background-color: rgba(220, 114, 249, 0.16);
-  color: var(--color-primary);
+  background-color: rgba(181, 132, 238, 0.16);
+  color: var(--color-primary-light);
 }
 
 .primary-nav__chevron {
@@ -279,7 +279,7 @@
   padding: 0.15rem 0.5rem;
   border-radius: var(--radius-pill);
   background-color: var(--color-primary);
-  color: var(--color-ink);
+  color: var(--color-white);
 }
 
 .nav-dropdown__desc {
@@ -596,7 +596,7 @@
    ========================================================================== */
 .lead-section {
   position: relative;
-  background: linear-gradient(135deg, #DC72F9 0%, #C852EA 100%);
+  background: linear-gradient(135deg, #340e59 0%, #24093f 100%);
   color: var(--color-white);
   overflow: hidden;
   padding-block: clamp(4.5rem, 8vw, 7rem);
@@ -856,7 +856,7 @@
   bottom: 28px;
   z-index: 999;
   background: var(--color-primary);
-  color: var(--color-ink);
+  color: var(--color-white);
   font-weight: 800;
   font-size: 0.9rem;
   letter-spacing: 0.06em;
@@ -1040,6 +1040,6 @@
 }
 
 .proposal-drawer__footer-info a {
-  color: var(--color-primary);
+  color: var(--color-primary-light);
   text-decoration: underline;
 }

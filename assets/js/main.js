@@ -6,69 +6,85 @@
 (() => {
   'use strict';
 
-  // 1. Sticky Header Scroll State
+  // 1. Sticky Header Scroll State (> 40px)
   const header = document.getElementById('site-header');
   if (header) {
     const updateHeader = () => {
-      header.classList.toggle('is-scrolled', window.scrollY > 50);
+      header.classList.toggle('is-scrolled', window.scrollY > 40);
     };
     updateHeader();
     window.addEventListener('scroll', updateHeader, { passive: true });
   }
 
-  // 2. Services Dropdown Menu (Desktop — Click, Hover & Keyboard)
-  const dropdown = document.querySelector('[data-dropdown]');
-  const dropdownTrigger = document.querySelector('[data-dropdown-trigger]');
-
-  if (dropdown && dropdownTrigger) {
-    let hoverCloseTimer = null;
-
-    const closeDropdown = () => {
-      dropdown.classList.remove('is-open');
-      dropdownTrigger.setAttribute('aria-expanded', 'false');
+  // 2. Services & Industries Dropdown Menus (Desktop — Click, Hover & Keyboard)
+  const dropdowns = Array.from(document.querySelectorAll('[data-dropdown]'));
+  if (dropdowns.length > 0) {
+    const closeAllDropdowns = (except = null) => {
+      dropdowns.forEach((dd) => {
+        if (dd === except) return;
+        dd.classList.remove('is-open');
+        const trig = dd.querySelector('[data-dropdown-trigger]');
+        if (trig) trig.setAttribute('aria-expanded', 'false');
+      });
     };
 
-    const openDropdown = () => {
-      if (hoverCloseTimer) {
-        window.clearTimeout(hoverCloseTimer);
-        hoverCloseTimer = null;
-      }
-      dropdown.classList.add('is-open');
-      dropdownTrigger.setAttribute('aria-expanded', 'true');
-    };
+    dropdowns.forEach((dropdown) => {
+      const dropdownTrigger = dropdown.querySelector('[data-dropdown-trigger]');
+      if (!dropdownTrigger) return;
+      let hoverCloseTimer = null;
 
-    dropdownTrigger.addEventListener('click', (event) => {
-      event.stopPropagation();
-      const isOpen = dropdown.classList.contains('is-open');
-      if (isOpen) {
-        closeDropdown();
-      } else {
-        openDropdown();
-      }
-    });
+      const closeDropdown = () => {
+        dropdown.classList.remove('is-open');
+        dropdownTrigger.setAttribute('aria-expanded', 'false');
+      };
 
-    dropdown.addEventListener('mouseenter', () => {
-      if (window.innerWidth >= 1024) {
-        openDropdown();
-      }
-    });
+      const openDropdown = () => {
+        if (hoverCloseTimer) {
+          window.clearTimeout(hoverCloseTimer);
+          hoverCloseTimer = null;
+        }
+        closeAllDropdowns(dropdown);
+        dropdown.classList.add('is-open');
+        dropdownTrigger.setAttribute('aria-expanded', 'true');
+      };
 
-    dropdown.addEventListener('mouseleave', () => {
-      if (window.innerWidth >= 1024) {
-        hoverCloseTimer = window.setTimeout(closeDropdown, 140);
-      }
+      dropdownTrigger.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const isOpen = dropdown.classList.contains('is-open');
+        if (isOpen) {
+          closeDropdown();
+        } else {
+          openDropdown();
+        }
+      });
+
+      dropdown.addEventListener('mouseenter', () => {
+        if (window.innerWidth >= 1024) {
+          openDropdown();
+        }
+      });
+
+      dropdown.addEventListener('mouseleave', () => {
+        if (window.innerWidth >= 1024) {
+          hoverCloseTimer = window.setTimeout(closeDropdown, 140);
+        }
+      });
     });
 
     document.addEventListener('click', (event) => {
-      if (!dropdown.contains(event.target)) {
-        closeDropdown();
+      if (!dropdowns.some((dd) => dd.contains(event.target))) {
+        closeAllDropdowns();
       }
     });
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && dropdown.classList.contains('is-open')) {
-        closeDropdown();
-        dropdownTrigger.focus();
+      if (event.key === 'Escape') {
+        const openDd = dropdowns.find((dd) => dd.classList.contains('is-open'));
+        if (openDd) {
+          const trig = openDd.querySelector('[data-dropdown-trigger]');
+          closeAllDropdowns();
+          if (trig) trig.focus();
+        }
       }
     });
   }
@@ -283,8 +299,8 @@
             <div><input class="proposal-drawer__input" type="tel" name="phone" placeholder="Phone *"></div>
             <div><input class="proposal-drawer__input" type="email" name="email" required placeholder="Email *"></div>
             <div>
-              <select class="proposal-drawer__select" name="source" aria-label="How did you hear about us">
-                <option value="">How did you hear about ...</option>
+              <select class="proposal-drawer__select" name="source" required aria-label="How did you hear about us">
+                <option value="">How did you hear about us? *</option>
                 <option value="Google Search">Google Search</option>
                 <option value="AI Search">AI Search (ChatGPT / Perplexity)</option>
                 <option value="Referral">Client Referral</option>
@@ -313,12 +329,13 @@
             <input type="checkbox" name="newsletter" checked> Sign me up for Conquer 360 insights &amp; growth tips.
           </label>
 
-          <button type="submit" class="btn btn--primary" style="width: 100%; margin-top: var(--space-5); font-weight: 800; text-transform: uppercase;">SUBMIT</button>
+          <button type="submit" class="btn btn--primary" style="width: 100%; margin-top: var(--space-5); border-radius: 100px; font-weight: 800; text-transform: uppercase;">SUBMIT</button>
           <div class="form-status" id="proposal-drawer-status" role="status" aria-live="polite" style="margin-top: var(--space-3);"></div>
         </form>
 
         <div class="proposal-drawer__footer-info">
-          <strong>+1 (212) 555-0360</strong> &bull; <a href="mailto:hello@conquer-360.com">hello@conquer-360.com</a>
+          <a href="mailto:hello@conquer-360.com">hello@conquer-360.com</a>
+          <!-- TODO: Add Conquer 360 phone number here -->
         </div>
       </aside>
     </div>
@@ -411,4 +428,127 @@
   );
 
   watched.forEach((el) => observer.observe(el));
+})();
+
+// 10. Results Showcase Pill Carousel (Section 3)
+(() => {
+  'use strict';
+
+  const track = document.querySelector('[data-results-track]');
+  const dots = Array.from(document.querySelectorAll('[data-results-dot]'));
+  if (!track || dots.length === 0) return;
+
+  const slides = Array.from(track.children);
+  let active = 0;
+
+  const go = (idx) => {
+    active = (idx + slides.length) % slides.length;
+    track.style.transform = `translateX(-${active * 100}%)`;
+    dots.forEach((d, i) => {
+      const isAct = i === active;
+      d.classList.toggle('is-active', isAct);
+      d.setAttribute('aria-selected', isAct ? 'true' : 'false');
+    });
+  };
+
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => go(Number(dot.dataset.resultsDot || 0)));
+  });
+
+  go(0);
+})();
+
+// 11. Featured Work Carousel (Section 7)
+(() => {
+  'use strict';
+
+  const track = document.querySelector('[data-fw-track]');
+  const prevBtn = document.querySelector('[data-fw-prev]');
+  const nextBtn = document.querySelector('[data-fw-next]');
+  if (!track) return;
+
+  const slides = Array.from(track.children);
+  let current = 0;
+
+  const update = () => {
+    const stepPct = window.innerWidth >= 860 ? 86 : 100;
+    track.style.transform = `translateX(-${current * stepPct}%)`;
+    if (prevBtn) prevBtn.disabled = current === 0;
+    if (nextBtn) nextBtn.disabled = current >= slides.length - 1;
+  };
+
+  if (prevBtn) prevBtn.addEventListener('click', () => { if (current > 0) { current -= 1; update(); } });
+  if (nextBtn) nextBtn.addEventListener('click', () => { if (current < slides.length - 1) { current += 1; update(); } });
+  window.addEventListener('resize', update);
+  update();
+})();
+
+// 12. Credentials Folder Tabs (Section 12)
+(() => {
+  'use strict';
+
+  const tabBtns = Array.from(document.querySelectorAll('[data-cred-tab]'));
+  const panels = Array.from(document.querySelectorAll('[data-cred-panel]'));
+  if (tabBtns.length === 0 || panels.length === 0) return;
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.credTab;
+      tabBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      panels.forEach((p) => {
+        p.hidden = p.dataset.credPanel !== target;
+      });
+    });
+  });
+})();
+
+// 13. Native <dialog> Video Modal (Section 2 Showreel & Section 7 Featured Work)
+(() => {
+  'use strict';
+
+  const dialog = document.getElementById('conquer-video-dialog');
+  if (!dialog) return;
+
+  const titleEl = document.getElementById('video-dialog-title');
+  const videoEl = document.getElementById('video-dialog-player');
+  const closeBtn = document.getElementById('video-dialog-close');
+
+  document.querySelectorAll('[data-open-video]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (titleEl && btn.dataset.videoTitle) {
+        titleEl.textContent = btn.dataset.videoTitle;
+      }
+      if (videoEl && btn.dataset.videoSrc) {
+        videoEl.src = btn.dataset.videoSrc;
+        videoEl.play().catch(() => {});
+      }
+      dialog.showModal();
+    });
+  });
+
+  const closeModal = () => {
+    if (videoEl) {
+      videoEl.pause();
+    }
+    dialog.close();
+  };
+
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) closeModal();
+  });
+})();
+
+// 14. Footer Back to Top Button
+(() => {
+  'use strict';
+  document.querySelectorAll('[data-back-to-top]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
 })();

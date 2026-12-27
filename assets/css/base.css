@@ -31,8 +31,9 @@ body {
   margin: 0;
   font-family: var(--font-body);
   font-size: var(--text-base);
-  line-height: 1.68;
-  color: var(--color-body);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-body-gray);
   background-color: var(--color-white);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -115,12 +116,12 @@ p:last-child {
   top: var(--space-4);
 }
 
-/* Layout Containers */
+/* Layout Containers — 100% Full-Bleed Sections + 1440px Inner Container */
 .container {
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  padding-inline: var(--pad-x-desktop);
 }
 
 .container--narrow {
@@ -193,11 +194,11 @@ p:last-child {
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: 0.9rem 1.75rem;
-  font-family: var(--font-display);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  padding: 15px 30px;
+  font-family: var(--font-ui);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   border-radius: var(--radius-pill);
   border: 2px solid transparent;
   transition:
@@ -225,12 +226,12 @@ p:last-child {
 }
 
 .btn--dark {
-  background-color: var(--color-ink);
+  background-color: var(--color-dark);
   color: var(--color-white);
 }
 
 .btn--dark:hover {
-  background-color: #26262b;
+  background-color: #111111;
   box-shadow: var(--shadow-md);
   transform: translateY(-2px);
 }
@@ -258,8 +259,8 @@ p:last-child {
 }
 
 .btn--sm {
-  padding: 0.65rem 1.25rem;
-  font-size: var(--text-xs);
+  padding: 10px 20px;
+  font-size: 16px;
 }
 
 /* Text link with arrow */

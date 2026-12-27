@@ -19,6 +19,8 @@
   // 2. Services & Industries Dropdown Menus (Desktop — Click, Hover & Keyboard)
   const dropdowns = Array.from(document.querySelectorAll('[data-dropdown]'));
   if (dropdowns.length > 0) {
+    const hoverOpenedAt = new WeakMap();
+
     const closeAllDropdowns = (except = null) => {
       dropdowns.forEach((dd) => {
         if (dd === except) return;
@@ -28,50 +30,63 @@
       });
     };
 
+    const openDropdown = (dropdown, viaHover = false) => {
+      const trig = dropdown.querySelector('[data-dropdown-trigger]');
+      closeAllDropdowns(dropdown);
+      dropdown.classList.add('is-open');
+      if (trig) trig.setAttribute('aria-expanded', 'true');
+      if (viaHover) hoverOpenedAt.set(dropdown, Date.now());
+    };
+
+    const closeDropdown = (dropdown) => {
+      const trig = dropdown.querySelector('[data-dropdown-trigger]');
+      dropdown.classList.remove('is-open');
+      if (trig) trig.setAttribute('aria-expanded', 'false');
+    };
+
     dropdowns.forEach((dropdown) => {
-      const dropdownTrigger = dropdown.querySelector('[data-dropdown-trigger]');
-      if (!dropdownTrigger) return;
       let hoverCloseTimer = null;
-
-      const closeDropdown = () => {
-        dropdown.classList.remove('is-open');
-        dropdownTrigger.setAttribute('aria-expanded', 'false');
-      };
-
-      const openDropdown = () => {
-        if (hoverCloseTimer) {
-          window.clearTimeout(hoverCloseTimer);
-          hoverCloseTimer = null;
-        }
-        closeAllDropdowns(dropdown);
-        dropdown.classList.add('is-open');
-        dropdownTrigger.setAttribute('aria-expanded', 'true');
-      };
-
-      dropdownTrigger.addEventListener('click', (event) => {
-        event.stopPropagation();
-        const isOpen = dropdown.classList.contains('is-open');
-        if (isOpen) {
-          closeDropdown();
-        } else {
-          openDropdown();
-        }
-      });
 
       dropdown.addEventListener('mouseenter', () => {
         if (window.innerWidth >= 1024) {
-          openDropdown();
+          if (hoverCloseTimer) {
+            window.clearTimeout(hoverCloseTimer);
+            hoverCloseTimer = null;
+          }
+          if (!dropdown.classList.contains('is-open')) {
+            openDropdown(dropdown, true);
+          }
         }
       });
 
       dropdown.addEventListener('mouseleave', () => {
         if (window.innerWidth >= 1024) {
-          hoverCloseTimer = window.setTimeout(closeDropdown, 140);
+          hoverCloseTimer = window.setTimeout(() => closeDropdown(dropdown), 160);
         }
       });
     });
 
     document.addEventListener('click', (event) => {
+      const trigger = event.target.closest('[data-dropdown-trigger], .nav-dropdown__trigger');
+      if (trigger) {
+        event.preventDefault();
+        event.stopPropagation();
+        const dropdown = trigger.closest('[data-dropdown], .nav-dropdown');
+        if (!dropdown) return;
+        const isOpen = dropdown.classList.contains('is-open');
+        const openedTime = hoverOpenedAt.get(dropdown) || 0;
+        if (isOpen && Date.now() - openedTime < 450) {
+          hoverOpenedAt.delete(dropdown);
+          return;
+        }
+        if (isOpen) {
+          closeDropdown(dropdown);
+        } else {
+          openDropdown(dropdown, false);
+        }
+        return;
+      }
+
       if (!dropdowns.some((dd) => dd.contains(event.target))) {
         closeAllDropdowns();
       }

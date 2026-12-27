@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -274,51 +274,29 @@
               <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
             </div>
 
-            <div class="form-field">
-              <label class="sr-only" for="lead-first-name">First Name *</label>
-              <input class="form-input" type="text" id="lead-first-name" name="first_name" required autocomplete="given-name" placeholder="First Name *">
-              <span class="form-error" data-error-for="first_name" aria-live="polite"></span>
-            </div>
-
-            <div class="form-field">
-              <label class="sr-only" for="lead-last-name">Last Name *</label>
-              <input class="form-input" type="text" id="lead-last-name" name="last_name" required autocomplete="family-name" placeholder="Last Name *">
-              <span class="form-error" data-error-for="last_name" aria-live="polite"></span>
-            </div>
-
-            <div class="form-field">
-              <label class="sr-only" for="lead-job-title">Job Title *</label>
-              <input class="form-input" type="text" id="lead-job-title" name="job_title" autocomplete="organization-title" placeholder="Job Title *">
-              <span class="form-error" data-error-for="job_title" aria-live="polite"></span>
-            </div>
-
-            <div class="form-field">
-              <label class="sr-only" for="lead-company">Company *</label>
-              <input class="form-input" type="text" id="lead-company" name="company" autocomplete="organization" placeholder="Company *">
-              <span class="form-error" data-error-for="company" aria-live="polite"></span>
+            <div class="form-field form-field--full">
+              <label class="sr-only" for="lead-full-name">Full Name *</label>
+              <input class="form-input" type="text" id="lead-full-name" name="full_name" required autocomplete="name" placeholder="Full Name *">
+              <span class="form-error" data-error-for="full_name" aria-live="polite"></span>
             </div>
 
             <div class="form-field">
               <label class="sr-only" for="lead-email">Email *</label>
-              <input class="form-input" type="email" id="lead-email" name="email" required autocomplete="email" placeholder="Email *">
+              <input class="form-input" type="email" id="lead-email" name="email" required autocomplete="email" placeholder="you@company.com">
               <span class="form-error" data-error-for="email" aria-live="polite"></span>
             </div>
 
             <div class="form-field">
               <label class="sr-only" for="lead-phone">Phone *</label>
-              <input class="form-input" type="tel" id="lead-phone" name="phone" autocomplete="tel" placeholder="Phone *">
+              <input class="form-input" type="tel" id="lead-phone" name="phone" required autocomplete="tel" placeholder="+92 300 0000000">
               <span class="form-error" data-error-for="phone" aria-live="polite"></span>
             </div>
 
             <div class="form-field form-field--full">
-              <label class="sr-only" for="lead-message">What are your business goals? *</label>
-              <textarea class="form-textarea" id="lead-message" name="message" rows="2" required placeholder="What are your business goals? *"></textarea>
-              <span class="form-error" data-error-for="message" aria-live="polite"></span>
+              <label class="sr-only" for="lead-goals">What are your business goals? *</label>
+              <textarea class="form-textarea" id="lead-goals" name="goals" rows="3" required placeholder="Tell us about your website, branding, or growth targets..."></textarea>
+              <span class="form-error" data-error-for="goals" aria-live="polite"></span>
             </div>
-
-            <p class="form-legal">
-              By clicking submit, you agree to the processing of your data as described in our <a href="/privacy-policy">Privacy Policy</a>.
-            </p>
 
             <div class="form-field form-field--full">
               <button type="submit" class="btn btn--submit-white" id="lead-submit-btn">Submit</button>

@@ -6,11 +6,11 @@
 (() => {
   'use strict';
 
-  const form = document.getElementById('conquer-lead-form');
+  const form = document.getElementById('conquer-lead-form') || document.querySelector('[data-lead-form]');
   if (!form) return;
 
-  const submitBtn = document.getElementById('lead-submit-btn');
-  const statusEl = document.getElementById('lead-form-status');
+  const submitBtn = document.getElementById('lead-submit-btn') || form.querySelector('button[type="submit"]');
+  const statusEl = document.getElementById('lead-form-status') || form.querySelector('[data-form-status]');
 
   const clearErrors = () => {
     form.querySelectorAll('.is-invalid').forEach((el) => el.classList.remove('is-invalid'));
@@ -38,22 +38,24 @@
 
   const validateClientSide = (data) => {
     const errors = {};
-    const firstName = (data.get('first_name') || data.get('name') || '').toString().trim();
-    const lastName = (data.get('last_name') || '').toString().trim();
+    const fullName = (data.get('full_name') || data.get('first_name') || data.get('name') || '').toString().trim();
     const email = (data.get('email') || '').toString().trim();
-    const message = (data.get('message') || '').toString().trim();
+    const phone = (data.get('phone') || '').toString().trim();
+    const goals = (data.get('goals') || data.get('message') || '').toString().trim();
 
-    if (firstName.length < 2) {
-      errors[form.querySelector('[name="first_name"]') ? 'first_name' : 'name'] = 'Please enter your first name.';
-    }
-    if (form.querySelector('[name="last_name"]') && lastName.length < 2) {
-      errors.last_name = 'Please enter your last name.';
+    if (fullName.length < 2) {
+      const nameKey = form.querySelector('[name="full_name"]') ? 'full_name' : (form.querySelector('[name="first_name"]') ? 'first_name' : 'name');
+      errors[nameKey] = 'Please enter your full name.';
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       errors.email = 'Please enter a valid work email.';
     }
-    if (message.length < 10) {
-      errors.message = 'Please share your business goals (at least 10 characters).';
+    if (form.querySelector('[name="phone"][required]') && phone.length < 7) {
+      errors.phone = 'Please enter your phone number.';
+    }
+    if (goals.length < 5) {
+      const goalKey = form.querySelector('[name="goals"]') ? 'goals' : 'message';
+      errors[goalKey] = 'Please share your business goals.';
     }
 
     return errors;
@@ -81,7 +83,7 @@
     }
 
     const actionUrl = (form.getAttribute('action') || '').trim();
-    const firstName = (formData.get('first_name') || formData.get('name') || '').toString().trim();
+    const firstName = (formData.get('full_name') || formData.get('first_name') || formData.get('name') || '').toString().trim();
 
     if (!actionUrl || actionUrl === '#') {
       showStatus(

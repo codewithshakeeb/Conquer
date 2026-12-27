@@ -644,6 +644,11 @@
   border-color: var(--color-primary);
 }
 
+.accordion-item.is-open .accordion-trigger__icon::before,
+.accordion-item.is-open .accordion-trigger__icon::after {
+  background-color: var(--color-white);
+}
+
 .accordion-item.is-open .accordion-trigger__icon::after {
   transform: translate(-50%, -50%) rotate(0deg);
 }

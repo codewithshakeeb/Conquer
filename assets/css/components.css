@@ -90,8 +90,14 @@
 .site-header--overlay.is-scrolled .primary-nav__link:hover,
 .site-header--overlay.is-scrolled .primary-nav__trigger:hover,
 .site-header--overlay.is-scrolled .primary-nav__trigger[aria-expanded="true"] {
-  background-color: var(--color-primary-soft);
-  color: var(--color-primary-dark);
+  background-color: var(--color-primary-tint);
+  color: var(--color-primary-text-on-light);
+}
+
+.site-header--overlay.is-scrolled .primary-nav__link[aria-current="page"],
+.site-header--overlay.is-scrolled .primary-nav__trigger[aria-current="true"] {
+  background-color: var(--color-primary);
+  color: var(--color-white);
 }
 
 .site-header--overlay.is-scrolled .mobile-toggle {
@@ -195,9 +201,10 @@
 .primary-nav__link:hover,
 .primary-nav__trigger:hover,
 .primary-nav__link[aria-current="page"],
-.primary-nav__trigger[aria-expanded="true"] {
-  background-color: rgba(181, 132, 238, 0.16);
-  color: var(--color-primary-light);
+.primary-nav__trigger[aria-expanded="true"],
+.primary-nav__trigger[aria-current="true"] {
+  background-color: var(--color-primary);
+  color: var(--color-white);
 }
 
 .primary-nav__chevron {
@@ -592,11 +599,11 @@
   background-color: var(--color-primary);
 }
 
-/* 4. Lead Capture Form (#lets-talk) — Full-Bleed #DC72F9 Lounge Lizard Style
+/* 4. Lead Capture Form (#lets-talk) — Full-Bleed #340e59 Lounge Lizard Style
    ========================================================================== */
 .lead-section {
   position: relative;
-  background: linear-gradient(135deg, #340e59 0%, #24093f 100%);
+  background: linear-gradient(135deg, #340e59 0%, #1a0630 100%);
   color: var(--color-white);
   overflow: hidden;
   padding-block: clamp(4.5rem, 8vw, 7rem);
@@ -865,6 +872,13 @@
   border-radius: 999px 0 0 999px;
   border: 0;
   box-shadow: -4px 8px 24px rgba(0, 0, 0, 0.25);
+  transition: opacity var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+}
+
+.floating-cta.is-hidden-near-footer {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(16px);
 }
 
 .floating-cta:hover {

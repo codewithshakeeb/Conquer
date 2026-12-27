@@ -16,17 +16,23 @@
     window.addEventListener('scroll', updateHeader, { passive: true });
   }
 
-  // 2. Services Dropdown Menu (Desktop)
+  // 2. Services Dropdown Menu (Desktop — Click, Hover & Keyboard)
   const dropdown = document.querySelector('[data-dropdown]');
   const dropdownTrigger = document.querySelector('[data-dropdown-trigger]');
 
   if (dropdown && dropdownTrigger) {
+    let hoverCloseTimer = null;
+
     const closeDropdown = () => {
       dropdown.classList.remove('is-open');
       dropdownTrigger.setAttribute('aria-expanded', 'false');
     };
 
     const openDropdown = () => {
+      if (hoverCloseTimer) {
+        window.clearTimeout(hoverCloseTimer);
+        hoverCloseTimer = null;
+      }
       dropdown.classList.add('is-open');
       dropdownTrigger.setAttribute('aria-expanded', 'true');
     };
@@ -38,6 +44,18 @@
         closeDropdown();
       } else {
         openDropdown();
+      }
+    });
+
+    dropdown.addEventListener('mouseenter', () => {
+      if (window.innerWidth >= 1024) {
+        openDropdown();
+      }
+    });
+
+    dropdown.addEventListener('mouseleave', () => {
+      if (window.innerWidth >= 1024) {
+        hoverCloseTimer = window.setTimeout(closeDropdown, 140);
       }
     });
 
@@ -361,4 +379,36 @@
       form.reset();
     });
   }
+})();
+
+// 9. Hide Floating REQUEST PROPOSAL Pill When Footer or #lets-talk Is Visible
+(() => {
+  'use strict';
+
+  const floatingCta = document.querySelector('.floating-cta');
+  if (!floatingCta || !('IntersectionObserver' in window)) return;
+
+  const watched = [
+    document.getElementById('lets-talk'),
+    document.querySelector('.site-footer'),
+  ].filter(Boolean);
+
+  if (watched.length === 0) return;
+
+  const visibleSet = new Set();
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          visibleSet.add(entry.target);
+        } else {
+          visibleSet.delete(entry.target);
+        }
+      });
+      floatingCta.classList.toggle('is-hidden-near-footer', visibleSet.size > 0);
+    },
+    { threshold: 0.05 }
+  );
+
+  watched.forEach((el) => observer.observe(el));
 })();

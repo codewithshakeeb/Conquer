@@ -3,12 +3,18 @@
    ========================================================================== */
 
 :root {
-  /* Primary Brand */
-  --color-primary: #340e59;          /* Royal Deep Violet — Hero split, accents, primary CTAs */
-  --color-primary-hover: #471678;    /* Hover state */
-  --color-primary-dark: #340e59;     /* Accessible text/eyebrows on light backgrounds */
-  --color-primary-light: #B584EE;    /* Accessible violet text/accents on dark backgrounds */
-  --color-primary-soft: #F3ECF9;     /* Subtle tinted section backgrounds */
+  /* Primary Brand (#340e59) */
+  --color-primary: #340e59;
+  --color-primary-hover: #250942;
+  --color-primary-deep: #1a0630;
+  --color-primary-tint: #f3edf8;
+  --color-primary-text-on-light: #340e59;
+  --color-primary-text-on-dark: #c9a7ee;
+  --color-primary-dark: #340e59;
+  --color-primary-light: #c9a7ee;
+  --color-primary-soft: #f3edf8;
+  --color-surface-dark: #0f0f12;
+  --color-text-on-primary: #ffffff;
 
   /* Neutrals */
   --color-ink: #111111;              /* Primary headings & dark buttons */

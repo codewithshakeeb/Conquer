@@ -12,6 +12,8 @@
     { "source": "/services/development/", "destination": "/development" },
     { "source": "/services/digital-marketing", "destination": "/digital-marketing" },
     { "source": "/services/digital-marketing/", "destination": "/digital-marketing" },
+    { "source": "/services/ai-search-visibility", "destination": "/digital-marketing" },
+    { "source": "/services/ai-search-visibility/", "destination": "/digital-marketing" },
     { "source": "/services/social-media", "destination": "/social-media" },
     { "source": "/services/social-media/", "destination": "/social-media" }
   ]

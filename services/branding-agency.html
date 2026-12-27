@@ -4,47 +4,38 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Branding Agency | Brand Strategy, Identity &amp; Guidelines — Conquer 360</title>
-  <meta name="description" content="Conquer 360 is a branding agency that connects brand strategy, messaging, and visual identity into usable brand systems built for growth.">
+  <meta name="description" content="Conquer 360 is a full-service branding agency helping ambitious companies define positioning, craft distinctive visual identities, and ship scalable brand guidelines.">
   <link rel="canonical" href="https://conquer-360.com/services/branding-agency">
-
-  <!-- OpenGraph -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Conquer 360">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <meta property="og:title" content="Branding Agency | Brand Strategy, Identity &amp; Guidelines — Conquer 360">
-  <meta property="og:description" content="Conquer 360 is a branding agency that connects brand strategy, messaging, and visual identity into usable brand systems built for growth.">
+  <meta property="og:description" content="Brand strategy workshops, messaging architecture, visual identity, and rollout systems built for commercial growth.">
+  <meta property="og:type" content="website">
   <meta property="og:url" content="https://conquer-360.com/services/branding-agency">
 
-  <!-- Fonts -->
-  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Nata+Sans:wght@700;800;900&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=4">
-  <link rel="stylesheet" href="/assets/css/base.css?v=4">
-  <link rel="stylesheet" href="/assets/css/components.css?v=4">
-  <link rel="stylesheet" href="/assets/css/pages.css?v=4">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
 
-  <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    "name": "Branding Agency Services",
+    "serviceType": "Branding & Visual Identity Agency",
     "provider": {
       "@type": "Organization",
       "name": "Conquer 360",
       "url": "https://conquer-360.com"
-    },
-    "url": "https://conquer-360.com/services/branding-agency",
-    "description": "Conquer 360 is a branding agency that connects brand strategy, messaging, and visual identity into usable brand systems built for growth.",
-    "serviceType": ["Brand Strategy", "Brand Positioning", "Visual Identity", "Brand Guidelines"]
+    }
   }
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- START: HEADER PARTIAL -->
   <header class="site-header" id="site-header">
@@ -179,10 +170,10 @@
   <!-- END: HEADER PARTIAL -->
 
   <main id="main-content">
-    <!-- 1. Branding Hero Section -->
+    <!-- 1. Hero Split (#202020 dark) -->
     <section class="branding-hero" aria-labelledby="branding-hero-heading">
-      <div class="container">
-        <div class="branding-hero__inner">
+      <div class="container branding-hero-split">
+        <div class="branding-hero__inner" style="max-width: 100%;">
           <span class="eyebrow">BRAND AND CREATIVE EXPERIENCE</span>
           <h1 class="branding-hero__h1" id="branding-hero-heading">A Branding Agency That Makes Your Difference Clear</h1>
           <p class="branding-hero__lead">
@@ -190,27 +181,44 @@
           </p>
           <a href="#lets-talk" class="btn btn--primary">Start A Brand Conversation</a>
         </div>
+
+        <aside class="brand-specimen-card" aria-label="Brand Guidelines System Specimen">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+            <span class="eyebrow" style="margin: 0; color: var(--color-primary-text-on-dark);">Brand Identity System</span>
+            <span style="font-family: var(--font-ui); font-size: 12px; color: rgba(255,255,255,0.68);">v2.0 Guidelines</span>
+          </div>
+          <div style="padding: 20px; border-radius: 14px; background: #202020; border: 1px solid rgba(255,255,255,0.08);">
+            <div style="font-family: var(--font-display); font-size: 28px; font-weight: 900; letter-spacing: -0.03em; color: #ffffff;">CONQUER 360</div>
+            <div style="font-family: var(--font-body); font-size: 13px; color: rgba(255,255,255,0.72); margin-top: 4px;">Nata Sans Display &bull; Raleway Editorial &bull; Albert Sans UI</div>
+          </div>
+          <div class="brand-specimen-swatches">
+            <div class="brand-swatch" style="background-color: #340e59; color: #ffffff;">#340E59<br><span style="opacity: 0.78; font-weight: 500;">Primary</span></div>
+            <div class="brand-swatch" style="background-color: #202020; color: #ffffff;">#202020<br><span style="opacity: 0.78; font-weight: 500;">Charcoal</span></div>
+            <div class="brand-swatch" style="background-color: #f3edf8; color: #340e59;">#F3EDF8<br><span style="opacity: 0.85; font-weight: 500;">Surface</span></div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- 2. Strategy & Identity Interactive Slider -->
+    <!-- 2. Strategy & Identity — All 8 Capabilities (#FFFFFF) -->
     <section class="section" id="strategy-slider-section" aria-labelledby="strategy-slider-heading">
       <div class="container">
         <div class="slider-header">
           <div>
-            <span class="eyebrow">Strategic Pillars</span>
+            <span class="eyebrow">STRATEGIC PILLARS</span>
             <h2 class="section-heading" id="strategy-slider-heading" style="margin-bottom: 0; max-width: 24ch;">
-              THE STRATEGY AND IDENTITY YOUR TEAM CAN BUILD ON
+              The Strategy and Identity Your Team Can Build On
             </h2>
           </div>
 
           <div class="carousel-controls" aria-label="Strategy slider controls">
-            <button type="button" class="carousel-btn" data-strategy-prev aria-label="Previous strategy slide">
+            <span class="strategy-counter" data-strategy-counter aria-live="polite">01 / 08</span>
+            <button type="button" class="carousel-btn" data-strategy-prev aria-label="Previous capability">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </button>
-            <button type="button" class="carousel-btn" data-strategy-next aria-label="Next strategy slide">
+            <button type="button" class="carousel-btn" data-strategy-next aria-label="Next capability">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -222,266 +230,519 @@
           <div class="strategy-slider__track" data-strategy-track>
             <article class="strategy-slide">
               <div>
-                <span class="strategy-slide__tag">Pillar 01 / 04</span>
+                <span class="strategy-slide__tag">Capability 01 / 08</span>
                 <h3 class="strategy-slide__title">Brand Strategy and Positioning</h3>
-                <p>
-                  Through a collaborative executive workshop, we align your leadership around target audience priorities, competitive whitespace, and a defensible value proposition that drives commercial growth.
-                </p>
+                <p>Executive alignment on audience priorities, category whitespace, and a defensible value proposition built for commercial differentiation.</p>
                 <a href="#lets-talk" class="text-link">Start A Brand Conversation &rarr;</a>
               </div>
-              <div class="strategy-slide__visual">
-                <span>01</span>
-                <span>Audience, Competitive Position &amp; Value Proposition</span>
-              </div>
+              <div class="strategy-slide__visual">01 &bull; Positioning</div>
             </article>
 
             <article class="strategy-slide">
               <div>
-                <span class="strategy-slide__tag">Pillar 02 / 04</span>
-                <h3 class="strategy-slide__title">Brand Messaging &amp; Voice</h3>
-                <p>
-                  We translate positioning into a practical messaging matrix—core narrative, elevator pitch, headline architecture, and tone-of-voice rules your marketing and sales teams can deploy immediately.
-                </p>
+                <span class="strategy-slide__tag">Capability 02 / 08</span>
+                <h3 class="strategy-slide__title">Messaging Architecture</h3>
+                <p>Core brand narrative, elevator pitch, headline hierarchy, and tone-of-voice rules your marketing and sales teams deploy immediately.</p>
                 <a href="#lets-talk" class="text-link">Start A Brand Conversation &rarr;</a>
               </div>
-              <div class="strategy-slide__visual">
-                <span>02</span>
-                <span>Messaging Matrix, Tone &amp; Conversion Copy</span>
-              </div>
+              <div class="strategy-slide__visual">02 &bull; Messaging</div>
             </article>
 
             <article class="strategy-slide">
               <div>
-                <span class="strategy-slide__tag">Pillar 03 / 04</span>
-                <h3 class="strategy-slide__title">Visual Identity &amp; Logo Systems</h3>
-                <p>
-                  From primary marks and responsive lockups to bespoke typography, color hierarchy, and art direction, we build a visual identity engineered to stand out across web, product, and print.
-                </p>
+                <span class="strategy-slide__tag">Capability 03 / 08</span>
+                <h3 class="strategy-slide__title">Naming</h3>
+                <p>Strategic brand, product, and sub-brand naming exploration grounded in memorability, linguistic clarity, and category fit.</p>
                 <a href="#lets-talk" class="text-link">Start A Brand Conversation &rarr;</a>
               </div>
-              <div class="strategy-slide__visual">
-                <span>03</span>
-                <span>Logo Architecture, Color &amp; Typography</span>
-              </div>
+              <div class="strategy-slide__visual">03 &bull; Naming</div>
             </article>
 
             <article class="strategy-slide">
               <div>
-                <span class="strategy-slide__tag">Pillar 04 / 04</span>
-                <h3 class="strategy-slide__title">Brand Guidelines &amp; Rollout</h3>
-                <p>
-                  Every engagement concludes with a comprehensive Brand Book, Figma component tokens, presentation decks, and rollout support so your internal team launches with zero guesswork.
-                </p>
+                <span class="strategy-slide__tag">Capability 04 / 08</span>
+                <h3 class="strategy-slide__title">Logo and Visual Identity</h3>
+                <p>Primary wordmarks, responsive icon emblems, typography scales, color palettes, and bespoke graphic language built to stand out.</p>
                 <a href="#lets-talk" class="text-link">Start A Brand Conversation &rarr;</a>
               </div>
-              <div class="strategy-slide__visual">
-                <span>04</span>
-                <span>Brand Book, Templates &amp; Launch Governance</span>
+              <div class="strategy-slide__visual">04 &bull; Identity</div>
+            </article>
+
+            <article class="strategy-slide">
+              <div>
+                <span class="strategy-slide__tag">Capability 05 / 08</span>
+                <h3 class="strategy-slide__title">Brand Guidelines</h3>
+                <p>Comprehensive digital and print brand books codifying logo usage, spacing, typography, photography direction, and design tokens.</p>
+                <a href="#lets-talk" class="text-link">Start A Brand Conversation &rarr;</a>
               </div>
+              <div class="strategy-slide__visual">05 &bull; Guidelines</div>
+            </article>
+
+            <article class="strategy-slide">
+              <div>
+                <span class="strategy-slide__tag">Capability 06 / 08</span>
+                <h3 class="strategy-slide__title">Brand Applications and Rollout</h3>
+                <p>Sales decks, social templates, digital ad kits, packaging, and web design systems ready for seamless launch across every channel.</p>
+                <a href="#lets-talk" class="text-link">Start A Brand Conversation &rarr;</a>
+              </div>
+              <div class="strategy-slide__visual">06 &bull; Rollout</div>
+            </article>
+
+            <article class="strategy-slide">
+              <div>
+                <span class="strategy-slide__tag">Capability 07 / 08</span>
+                <h3 class="strategy-slide__title">Rebranding</h3>
+                <p>Transforming legacy identities after M&amp;A, market expansion, or product evolution without losing earned equity and customer trust.</p>
+                <a href="#lets-talk" class="text-link">Start A Brand Conversation &rarr;</a>
+              </div>
+              <div class="strategy-slide__visual">07 &bull; Rebranding</div>
+            </article>
+
+            <article class="strategy-slide">
+              <div>
+                <span class="strategy-slide__tag">Capability 08 / 08</span>
+                <h3 class="strategy-slide__title">Digital Strategy</h3>
+                <p>Connecting brand architecture directly to high-converting web UX, technical SEO, AI Search (GEO), and paid acquisition funnels.</p>
+                <a href="#lets-talk" class="text-link">Start A Brand Conversation &rarr;</a>
+              </div>
+              <div class="strategy-slide__visual">08 &bull; Digital Strategy</div>
             </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Editorial Positioning Block -->
+    <!-- 3. Brand Positioning (#f1f1f1 light gray) -->
     <section class="section section--surface" aria-labelledby="positioning-heading">
       <div class="container editorial-2col">
         <div>
-          <span class="eyebrow">Market Clarity</span>
-          <h2 class="section-heading" id="positioning-heading">BRAND POSITIONING BUILT AROUND WHAT SETS YOU APART</h2>
+          <span class="eyebrow">MARKET CLARITY</span>
+          <h2 class="section-heading" id="positioning-heading">Brand Positioning Built Around What Sets You Apart</h2>
         </div>
         <div>
           <p>
-            Strong brands do not compete by shouting louder—they compete by making their difference unmistakable. We begin with structured audience interviews, category audits, and competitive whitespace analysis to uncover the exact proof points buyers care about most.
+            Strong brands do not compete by shouting louder—they compete by making their difference unmistakable. We begin with structured stakeholder interviews, category audits, and competitive whitespace analysis to uncover the exact proof points buyers care about most.
           </p>
-          <p>
-            We then organize those strategic decisions into a practical messaging matrix: primary positioning statement, pillar-level value propositions, objection-handling proof, and channel-ready copy frameworks that bridge brand and demand generation.
+          <p style="margin-bottom: 0;">
+            The result is clear positioning that sharpens your sales narrative, anchors your digital flagship, and raises perceived value across every touchpoint.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- 4. Brand System Block -->
-    <section class="section" aria-labelledby="brand-system-heading">
+    <!-- 4. Brand System Handoff (#FFFFFF) -->
+    <section class="section" aria-labelledby="handoff-heading">
       <div class="container editorial-2col">
         <div>
-          <span class="eyebrow">Operational Handoff</span>
-          <h2 class="section-heading" id="brand-system-heading">A BRAND SYSTEM YOUR TEAM CAN PUT TO WORK</h2>
+          <span class="eyebrow">OPERATIONAL HANDOFF</span>
+          <h2 class="section-heading" id="handoff-heading">A Brand System Your Team Can Put to Work</h2>
         </div>
         <div>
           <p>
-            A logo alone is not a brand system. Conquer 360 equips your marketing, sales, and product teams with ready-to-use visual and verbal assets—ensuring consistency across every campaign, pitch, and digital touchpoint.
+            A logo alone is not a brand system. Conquer 360 equips your marketing, sales, and product teams with ready-to-use visual and verbal assets—ensuring consistency across every campaign, pitch deck, and digital experience.
           </p>
-          <div class="system-pills" aria-label="Brand System Deliverables">
-            <span class="system-pill">Typography Scales</span>
-            <span class="system-pill">Accessible Color Systems</span>
-            <span class="system-pill">Presentation Templates</span>
-            <span class="system-pill">Sales Collateral</span>
-            <span class="system-pill">Social Asset Kits</span>
-            <span class="system-pill">Rollout Handoff</span>
-          </div>
+          <p style="margin-bottom: 0;">
+            Every deliverable is packaged with clear usage rules, reusable templates, and Figma/web-ready design tokens so internal teams and external partners execute without guesswork.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- 5. Our Process Circular Carousel -->
-    <section class="section section--soft" id="our-process" aria-labelledby="our-process-heading">
-      <div class="container process-circular-grid">
-        <div>
-          <span class="eyebrow">Methodology</span>
-          <h2 class="process-oversized-title" id="our-process-heading">OUR PROCESS</h2>
-          <p class="section-lead" style="margin-bottom: var(--space-6);">
-            From Brand Strategy Workshop to a Usable Brand System
-          </p>
-
-          <div class="carousel-dots" role="tablist" aria-label="Process steps" data-process-dots>
-            <button type="button" class="carousel-dot is-active" role="tab" aria-selected="true" aria-label="Step 1: Brand Strategy Workshop" data-process-dot="0"></button>
-            <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Step 2: Research &amp; Positioning" data-process-dot="1"></button>
-            <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Step 3: Identity Concepts" data-process-dot="2"></button>
-            <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Step 4: System &amp; Guidelines" data-process-dot="3"></button>
-            <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Step 5: Launch &amp; Rollout" data-process-dot="4"></button>
-          </div>
+    <!-- 5. Our Process — 6-Stage Interactive Stepper (#f3edf8 soft purple tint) -->
+    <section class="process-tint-band" id="our-process" aria-labelledby="our-process-heading">
+      <div class="container" data-process-carousel>
+        <div style="text-align: center; max-width: 720px; margin-inline: auto;">
+          <span class="eyebrow">METHODOLOGY</span>
+          <h2 class="section-heading section-heading--major" id="our-process-heading" style="text-transform: uppercase;">OUR PROCESS</h2>
         </div>
 
-        <div class="process-circle-stage" data-process-carousel>
-          <div class="process-circle-frame" aria-live="polite">
-            <img src="/assets/images/process-01.jpg" alt="Brand Strategy Workshop" data-process-step-img loading="lazy">
-            <span class="process-circle-frame__badge">STEP <span data-process-step-num>01</span></span>
+        <div class="process-carousel-stage" style="margin-top: var(--space-10);">
+          <div class="process-photo-wrap">
+            <div class="process-photo-circle">
+              <img src="/assets/images/process-01.jpg" alt="Brand Strategy Workshop" data-process-step-img width="420" height="420" loading="lazy">
+            </div>
+            <span class="process-num-badge" data-process-step-num>01</span>
           </div>
 
-          <h3 data-process-step-title style="font-size: var(--text-2xl); margin: 0;">Brand Strategy Workshop</h3>
-
-          <p data-process-step-desc style="max-width: 44ch; margin: 0;">
-            Aligning leadership on culture, unique value proposition, target buyers, and measurable brand KPIs.
-          </p>
-
-          <div class="carousel-controls">
-            <button type="button" class="carousel-btn" data-process-prev aria-label="Previous process step">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <button type="button" class="carousel-btn" data-process-next aria-label="Next process step">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Workshop Deep-Dive + Brand Book Showcase -->
-    <section class="section" aria-labelledby="workshop-heading">
-      <div class="container">
-        <div class="editorial-2col" style="align-items: center;">
-          <div>
-            <span class="eyebrow">Collaborative Discovery</span>
-            <h2 class="section-heading" id="workshop-heading">A Brand Direction Grounded in Your Business</h2>
-            <p>
-              Before we sketch a single mark or select a typeface, we run a structured brand workshop with your key decision-makers so creative direction is anchored in commercial reality.
+          <div class="process-stage-copy">
+            <span class="process-stage-badge" data-process-stage-badge>STEP 01 OF 06</span>
+            <h3 data-process-step-title style="font-size: var(--text-3xl); margin-bottom: var(--space-3);">Brand Strategy Workshop</h3>
+            <p data-process-step-desc style="max-width: 48ch;">
+              Aligning executive leadership around brand purpose, target buyer priorities, competitive whitespace, and commercial KPIs.
             </p>
-            <div style="margin-top: var(--space-6);">
-              <a href="#lets-talk" class="btn btn--primary">Start A Brand Strategy Conversation</a>
+
+            <div class="carousel-controls" style="margin-top: var(--space-6);">
+              <button type="button" class="carousel-btn" data-process-prev aria-label="Previous process step">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button type="button" class="carousel-btn" data-process-next aria-label="Next process step">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="carousel-dots" role="tablist" aria-label="Process steps">
+              <button type="button" class="carousel-dot is-active" role="tab" aria-selected="true" data-process-dot="0" aria-label="Step 1"></button>
+              <button type="button" class="carousel-dot" role="tab" aria-selected="false" data-process-dot="1" aria-label="Step 2"></button>
+              <button type="button" class="carousel-dot" role="tab" aria-selected="false" data-process-dot="2" aria-label="Step 3"></button>
+              <button type="button" class="carousel-dot" role="tab" aria-selected="false" data-process-dot="3" aria-label="Step 4"></button>
+              <button type="button" class="carousel-dot" role="tab" aria-selected="false" data-process-dot="4" aria-label="Step 5"></button>
+              <button type="button" class="carousel-dot" role="tab" aria-selected="false" data-process-dot="5" aria-label="Step 6"></button>
             </div>
           </div>
-
-          <div class="workshop-box">
-            <h3 style="font-size: var(--text-xl);">What the workshop covers</h3>
-            <ul class="workshop-list">
-              <li>Company culture &amp; values</li>
-              <li>Unique Value Proposition (UVP)</li>
-              <li>Target audiences &amp; buyer triggers</li>
-              <li>Competitive differentiation</li>
-              <li>Commercial &amp; brand KPIs</li>
-              <li>The 7-Second Rule clarity test</li>
-              <li>Visual &amp; verbal design direction</li>
-            </ul>
-          </div>
         </div>
-
-        <figure class="brand-book-showcase">
-          <img
-            src="/assets/images/brand-guidelines-book.jpg"
-            alt="Open Conquer 360 Brand Guidelines Book showing logo grid rules, Electric Orchid #340e59 palette, and Swiss typography specimens"
-            loading="lazy"
-            width="1200"
-            height="675"
-          >
-        </figure>
       </div>
     </section>
 
-    <!-- 7. Refresh vs. Rebrand Block -->
-    <section class="section section--surface" aria-labelledby="refresh-rebrand-heading">
+    <!-- 6. Collaborative Discovery / Brand Strategy Workshop (#FFFFFF) -->
+    <section class="section" aria-labelledby="workshop-heading">
+      <div class="container editorial-2col">
+        <div>
+          <span class="eyebrow">COLLABORATIVE DISCOVERY</span>
+          <h2 class="section-heading" id="workshop-heading">A Brand Direction Grounded in Your Business</h2>
+          <p class="section-lead">
+            Every visual identity decision should trace back to business reality. Our Brand Strategy Workshop brings key stakeholders together before design begins.
+          </p>
+          <div style="margin-top: var(--space-6);">
+            <a href="#lets-talk" class="btn btn--primary">Start A Brand Strategy Conversation</a>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-5);">
+          <div class="workshop-box">
+            <h3 style="margin-bottom: var(--space-3);">What the workshop covers</h3>
+            <ul class="checklist-grid" style="grid-template-columns: 1fr;">
+              <li class="checklist-item"><span class="checklist-item__icon">&#10003;</span><span>Audience priorities, buying triggers &amp; objections</span></li>
+              <li class="checklist-item"><span class="checklist-item__icon">&#10003;</span><span>Competitive positioning &amp; category whitespace</span></li>
+              <li class="checklist-item"><span class="checklist-item__icon">&#10003;</span><span>Core value proposition &amp; messaging pillars</span></li>
+              <li class="checklist-item"><span class="checklist-item__icon">&#10003;</span><span>Brand personality, tone &amp; visual direction</span></li>
+            </ul>
+          </div>
+
+          <div class="why-grid" style="margin: 0; grid-template-columns: 1fr;">
+            <article class="why-card">
+              <h3 class="why-card__title">Who should participate</h3>
+              <p>Founders, executive leadership, marketing heads, and senior sales stakeholders who shape customer perception.</p>
+            </article>
+            <article class="why-card">
+              <h3 class="why-card__title">Post-workshop research &amp; messaging matrix</h3>
+              <p>We synthesize workshop alignment with market audits into a clear positioning brief and verbal messaging playbook.</p>
+            </article>
+            <article class="why-card">
+              <h3 class="why-card__title">Creative direction before execution</h3>
+              <p>Visual moodboards validate aesthetic territory early—eliminating subjective revisions during identity design.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Brand Systems Portfolio Showcase (#202020 dark) -->
+    <section class="brand-portfolio-band" aria-labelledby="brand-work-heading">
       <div class="container">
-        <span class="eyebrow">Strategic Scope</span>
-        <h2 class="section-heading" id="refresh-rebrand-heading">Deciding Between a Refresh and a Rebrand</h2>
+        <div class="logo-wall-header" style="margin-bottom: var(--space-8);">
+          <div>
+            <span class="eyebrow" style="color: var(--color-primary-text-on-dark);">SELECTED BRAND WORK</span>
+            <h2 class="section-heading" id="brand-work-heading" style="color: var(--color-white);">
+              Brand Systems Built for Different Business Moments
+            </h2>
+          </div>
+          <a href="/work" class="btn btn--primary">View All &rarr;</a>
+        </div>
+
+        <div class="work-grid-3x2">
+          <a href="/work" class="work-card">
+            <div class="work-card__media">
+              <img src="/assets/images/case-study-featured.jpg" alt="B2B SaaS Brand &amp; Flagship UX" width="600" height="400" loading="lazy">
+            </div>
+            <div class="work-card__body">
+              <span class="work-card__tag">Rebrand &bull; B2B SaaS</span>
+              <h3 class="work-card__title">Enterprise Positioning &amp; Identity</h3>
+              <p style="font-size: 14px; margin: 0;">Unified product narrative and visual system built for enterprise buyer trust.</p>
+              <span class="work-card__metric">Explore Project &rarr;</span>
+            </div>
+          </a>
+
+          <a href="/work" class="work-card">
+            <div class="work-card__media">
+              <img src="/assets/images/work-01.jpg" alt="Direct-to-Consumer Brand Identity" width="600" height="400" loading="lazy">
+            </div>
+            <div class="work-card__body">
+              <span class="work-card__tag">Visual Identity &bull; Commerce</span>
+              <h3 class="work-card__title">D2C Packaging &amp; Storefront</h3>
+              <p style="font-size: 14px; margin: 0;">Distinctive packaging, editorial art direction, and high-converting storefront UI.</p>
+              <span class="work-card__metric">Explore Project &rarr;</span>
+            </div>
+          </a>
+
+          <a href="/work" class="work-card">
+            <div class="work-card__media">
+              <img src="/assets/images/work-02.jpg" alt="B2B Growth Platform Identity" width="600" height="400" loading="lazy">
+            </div>
+            <div class="work-card__body">
+              <span class="work-card__tag">Brand Refresh &bull; FinTech</span>
+              <h3 class="work-card__title">Modernized Market Authority</h3>
+              <p style="font-size: 14px; margin: 0;">Sharpened typography, trust architecture, and conversion-focused collateral.</p>
+              <span class="work-card__metric">Explore Project &rarr;</span>
+            </div>
+          </a>
+
+          <a href="/work" class="work-card">
+            <div class="work-card__media">
+              <img src="/assets/images/process-03.jpg" alt="Digital Design System &amp; Tokens" width="600" height="400" loading="lazy">
+            </div>
+            <div class="work-card__body">
+              <span class="work-card__tag">Design System &bull; Healthcare</span>
+              <h3 class="work-card__title">Accessible Brand Guidelines</h3>
+              <p style="font-size: 14px; margin: 0;">WCAG-compliant color palette, modular UI library, and patient-first tone.</p>
+              <span class="work-card__metric">Explore Project &rarr;</span>
+            </div>
+          </a>
+
+          <a href="/work" class="work-card">
+            <div class="work-card__media">
+              <img src="/assets/images/process-04.jpg" alt="Web &amp; Brand Engineering Launch" width="600" height="400" loading="lazy">
+            </div>
+            <div class="work-card__body">
+              <span class="work-card__tag">Identity &bull; Web Flagship</span>
+              <h3 class="work-card__title">Zero-Bloat Brand Rollout</h3>
+              <p style="font-size: 14px; margin: 0;">Translating brand guidelines into sub-second web engineering and schema.</p>
+              <span class="work-card__metric">Explore Project &rarr;</span>
+            </div>
+          </a>
+
+          <a href="/work" class="work-card">
+            <div class="work-card__media">
+              <img src="/assets/images/process-05.jpg" alt="Campaign Creative &amp; Social Kit" width="600" height="400" loading="lazy">
+            </div>
+            <div class="work-card__body">
+              <span class="work-card__tag">Campaign Kit &bull; Growth</span>
+              <h3 class="work-card__title">Multi-Channel Launch System</h3>
+              <p style="font-size: 14px; margin: 0;">Cohesive social, paid media, and executive pitch assets ready on day one.</p>
+              <span class="work-card__metric">Explore Project &rarr;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Refresh vs. Rebrand Comparison (#f1f1f1 light gray) -->
+    <section class="section section--surface" aria-labelledby="comparison-heading">
+      <div class="container">
+        <span class="eyebrow">STRATEGIC SCOPE</span>
+        <h2 class="section-heading" id="comparison-heading">Deciding Between a Refresh and a Rebrand</h2>
 
         <div class="comparison-grid">
-          <article class="comparison-card">
-            <h3>Brand Refresh</h3>
-            <p>Ideal when your core positioning and equity are strong, but your visual execution feels dated or inconsistent.</p>
-            <ul>
-              <li>Modernized typography, color hierarchy, and UI tokens</li>
-              <li>Refined messaging clarity without abandoning brand equity</li>
-              <li>Updated sales decks, social templates, and web components</li>
+          <article class="comparison-card" style="background-color: var(--color-white);">
+            <h3 style="color: var(--color-heading-dark);">Brand Refresh</h3>
+            <p>Ideal when your core positioning and brand recognition are strong, but visual execution feels dated or inconsistent.</p>
+            <ul class="comparison-list">
+              <li>Refining existing logo proportions and lockups</li>
+              <li>Modernizing typography, spacing, and color contrast</li>
+              <li>Updating brand guidelines for digital &amp; social teams</li>
+              <li>Aligning web UI components without losing equity</li>
             </ul>
           </article>
 
-          <article class="comparison-card comparison-card--highlight">
+          <article class="comparison-card comparison-card--purple">
             <h3>Full Rebrand</h3>
-            <p>Required when entering new markets, merging entities, or outgrowing a legacy identity that limits pricing power.</p>
-            <ul>
-              <li>Deep audience research and new competitive positioning</li>
-              <li>New naming, logo architecture, and visual identity system</li>
-              <li>Comprehensive Brand Book and multi-channel rollout plan</li>
+            <p>Built for companies entering new markets, merging capabilities, or outgrowing an identity that no longer reflects their value.</p>
+            <ul class="comparison-list">
+              <li>Executive Brand Strategy Workshop &amp; market audit</li>
+              <li>New positioning, messaging matrix &amp; naming</li>
+              <li>Complete logo mark, visual identity &amp; Brand Book</li>
+              <li>Full rollout across website, sales, and campaigns</li>
             </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 8. Execution + Trust Badges & Stats -->
+    <!-- 9. Strategy Before Identity + Partner Badges (#FFFFFF) -->
     <section class="section" aria-labelledby="execution-heading">
+      <div class="container" style="text-align: center; max-width: 820px;">
+        <h2 class="section-heading" id="execution-heading">Strategy Before Identity, With a Path to Execution</h2>
+        <p class="section-lead" style="margin-inline: auto;">
+          Every brand system we create is built to transition seamlessly into high-converting websites, paid campaigns, and search-optimized content—so your new identity immediately drives pipeline.
+        </p>
+        <div style="margin-top: var(--space-6);">
+          <a href="/work" class="btn btn--dark">See All Our Work</a>
+        </div>
+
+        <div class="partner-badges-row" aria-label="Partner Credentials">
+          <div class="partner-badge-pill">Google Partner</div>
+          <div class="partner-badge-pill">Clutch Top Agency</div>
+          <div class="partner-badge-pill">Semrush Partner</div>
+          <div class="partner-badge-pill">GoodFirms Verified</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Credentials & Recognition (#202020 dark) -->
+    <section class="section section--dark" aria-labelledby="brand-cred-heading">
       <div class="container">
-        <div class="editorial-2col" style="align-items: center;">
+        <div class="logo-wall-header" style="margin-bottom: var(--space-8);">
           <div>
-            <span class="eyebrow">From Identity to Pipeline</span>
-            <h2 class="section-heading" id="execution-heading">Strategy Before Identity, With a Path to Execution</h2>
+            <span class="eyebrow" style="color: var(--color-primary-text-on-dark);">CREDENTIALS</span>
+            <h2 class="section-heading" id="brand-cred-heading" style="color: var(--color-white);">
+              Recognition for Brand Strategy and Creative Work
+            </h2>
           </div>
-          <div>
-            <p>
-              Every brand system we create is built to transition seamlessly into high-converting websites, paid campaigns, and search-optimized content—so your new identity immediately drives pipeline.
-            </p>
-            <a href="/#agency-story" class="btn btn--dark">See All Our Work</a>
+          <a href="#lets-talk" class="btn btn--primary">Let's Talk</a>
+        </div>
+
+        <!-- PLACEHOLDER: Replace with verified Conquer 360 branding awards, client ratings, and milestones -->
+        <div class="why-grid" style="margin: 0;">
+          <article class="why-choose-card">
+            <span class="eyebrow" style="color: var(--color-primary-text-on-dark);">Recognition Slot 01</span>
+            <h3>Brand Identity Distinction</h3>
+            <p>Reserved for verified Conquer 360 brand identity, packaging, or creative direction industry awards.</p>
+          </article>
+          <article class="why-choose-card">
+            <span class="eyebrow" style="color: var(--color-primary-text-on-dark);">Recognition Slot 02</span>
+            <h3>Client Review Benchmark</h3>
+            <p>Reserved for verified third-party client satisfaction ratings and executive brand engagement reviews.</p>
+          </article>
+          <article class="why-choose-card">
+            <span class="eyebrow" style="color: var(--color-primary-text-on-dark);">Recognition Slot 03</span>
+            <h3>Agency Milestone</h3>
+            <p>Reserved for verified Conquer 360 brand launch milestones and certified partner distinctions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Branding Questions FAQ Accordion (#f1f1f1 light gray) -->
+    <section class="branding-faq-band" id="branding-faq" aria-labelledby="branding-faq-heading">
+      <div class="container process-split" style="align-items: start;">
+        <div style="position: sticky; top: 112px;">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="section-heading" id="branding-faq-heading">Branding Questions</h2>
+          <p class="section-lead" style="margin-top: var(--space-3);">
+            Clear answers on scope, deliverables, ownership, and how brand strategy connects to measurable growth.
+          </p>
+          <div style="margin-top: var(--space-6);">
+            <button type="button" class="btn btn--primary" data-open-proposal>Get My Custom Quote</button>
           </div>
         </div>
 
-        <div class="trust-strip">
-          <div class="trust-badges" aria-label="Agency Ratings and Partnerships">
-            <div class="trust-badge">Clutch Top Agency</div>
-            <div class="trust-badge">Semrush Partner</div>
-            <div class="trust-badge">GoodFirms Verified</div>
-            <div class="trust-badge">Google Partner</div>
+        <div class="accordion" data-accordion>
+          <div class="accordion-item is-open" data-accordion-item>
+            <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="bfaq-1" id="bfaq-btn-1">
+              <span class="accordion-trigger__title"><span>What does a branding agency do?</span></span>
+              <span class="accordion-trigger__icon" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-panel" id="bfaq-1" role="region" aria-labelledby="bfaq-btn-1">
+              <div class="accordion-panel__inner"><div class="accordion-panel__content">
+                A branding agency defines how your company is positioned, articulated, and visually recognized—combining market research, messaging architecture, logo and identity design, and practical guidelines so every customer touchpoint builds trust.
+              </div></div>
+            </div>
           </div>
 
-          <div class="agency-stats">
-            <div>
-              <div class="agency-stat__num">15+</div>
-              <div class="agency-stat__label">Years in Business</div>
+          <div class="accordion-item" data-accordion-item>
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="bfaq-2" id="bfaq-btn-2">
+              <span class="accordion-trigger__title"><span>Do I need a brand refresh or a full rebrand?</span></span>
+              <span class="accordion-trigger__icon" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-panel" id="bfaq-2" role="region" aria-labelledby="bfaq-btn-2">
+              <div class="accordion-panel__inner"><div class="accordion-panel__content">
+                Choose a brand refresh when your positioning works well but your visuals feel outdated or inconsistent. Choose a full rebrand when entering new markets, merging offerings, or repositioning for higher-value buyers.
+              </div></div>
             </div>
-            <div>
-              <div class="agency-stat__num">450+</div>
-              <div class="agency-stat__label">Projects Launched</div>
+          </div>
+
+          <div class="accordion-item" data-accordion-item>
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="bfaq-3" id="bfaq-btn-3">
+              <span class="accordion-trigger__title"><span>What deliverables are included in a branding project?</span></span>
+              <span class="accordion-trigger__icon" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-panel" id="bfaq-3" role="region" aria-labelledby="bfaq-btn-3">
+              <div class="accordion-panel__inner"><div class="accordion-panel__content">
+                Typical engagements include a Positioning &amp; Messaging Brief, primary/secondary logo lockups in vector formats, typography and color token systems, a comprehensive Brand Guidelines Book, and rollout templates for web, social, and sales decks.
+              </div></div>
+            </div>
+          </div>
+
+          <div class="accordion-item" data-accordion-item>
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="bfaq-4" id="bfaq-btn-4">
+              <span class="accordion-trigger__title"><span>How long does a branding project take?</span></span>
+              <span class="accordion-trigger__icon" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-panel" id="bfaq-4" role="region" aria-labelledby="bfaq-btn-4">
+              <div class="accordion-panel__inner"><div class="accordion-panel__content">
+                Timelines depend on whether you need a focused visual refresh or a full strategy-to-rollout rebrand. During discovery, we map clear milestone reviews and sprint dates aligned with your launch goals.
+              </div></div>
+            </div>
+          </div>
+
+          <div class="accordion-item" data-accordion-item>
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="bfaq-5" id="bfaq-btn-5">
+              <span class="accordion-trigger__title"><span>Who owns the final logo and brand assets?</span></span>
+              <span class="accordion-trigger__icon" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-panel" id="bfaq-5" role="region" aria-labelledby="bfaq-btn-5">
+              <div class="accordion-panel__inner"><div class="accordion-panel__content">
+                You retain 100% ownership of all approved final brand marks, source vector files, guidelines, and custom assets upon project completion.
+              </div></div>
+            </div>
+          </div>
+
+          <div class="accordion-item" data-accordion-item>
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="bfaq-6" id="bfaq-btn-6">
+              <span class="accordion-trigger__title"><span>Can you work with our existing brand?</span></span>
+              <span class="accordion-trigger__icon" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-panel" id="bfaq-6" role="region" aria-labelledby="bfaq-btn-6">
+              <div class="accordion-panel__inner"><div class="accordion-panel__content">
+                Yes. We regularly evolve existing identities—preserving recognizable brand equity while modernizing typography, contrast, digital systems, and messaging clarity.
+              </div></div>
+            </div>
+          </div>
+
+          <div class="accordion-item" data-accordion-item>
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="bfaq-7" id="bfaq-btn-7">
+              <span class="accordion-trigger__title"><span>Does naming include trademark clearance?</span></span>
+              <span class="accordion-trigger__icon" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-panel" id="bfaq-7" role="region" aria-labelledby="bfaq-btn-7">
+              <div class="accordion-panel__inner"><div class="accordion-panel__content">
+                Our naming sprints include preliminary domain and category conflict screening; formal legal trademark registration and clearance are coordinated with your intellectual property counsel before final lock-in.
+              </div></div>
+            </div>
+          </div>
+
+          <div class="accordion-item" data-accordion-item>
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="bfaq-8" id="bfaq-btn-8">
+              <span class="accordion-trigger__title"><span>How will we evaluate whether the branding is working?</span></span>
+              <span class="accordion-trigger__icon" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-panel" id="bfaq-8" role="region" aria-labelledby="bfaq-btn-8">
+              <div class="accordion-panel__inner"><div class="accordion-panel__content">
+                We connect brand rollout to commercial indicators: direct/branded search demand, website conversion rates, sales cycle clarity, and ad creative engagement across your acquisition channels.
+              </div></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- START: CONTACT FORM PARTIAL -->
+    <!-- 12. Pre-Footer Brand CTA (#FFFFFF) -->
+    <section class="pre-footer-cta-band" aria-labelledby="pre-footer-cta-heading">
+      <div class="container" style="max-width: 720px;">
+        <h2 class="section-heading" id="pre-footer-cta-heading">Let&rsquo;s Define What Comes Next for Your Brand</h2>
+        <p class="section-lead" style="margin-inline: auto; margin-top: var(--space-3);">
+          Whether you are refreshing an established identity or building a category-defining brand from scratch, our senior team is ready to help.
+        </p>
+        <div style="margin-top: var(--space-6);">
+          <a href="#lets-talk" class="btn btn--primary">Start A Brand Conversation</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. #lets-talk 4-Field Form -->
     <!-- START: LEAD FORM PARTIAL -->
     <section class="lead-band" id="lets-talk" aria-labelledby="lets-talk-heading">
       <div class="lets-talk__watermark" aria-hidden="true">
@@ -520,7 +781,7 @@
             </div>
 
             <input type="hidden" id="website_url" name="website_url" value="">
-            <input type="hidden" name="service_interest" value="Web Design &amp; Digital Growth">
+            <input type="hidden" name="service_interest" value="Branding Agency">
 
             <div class="form-field--full">
               <button type="submit" class="btn btn--submit-white" id="lead-submit-btn">Submit</button>
@@ -532,7 +793,6 @@
       </div>
     </section>
     <!-- END: LEAD FORM PARTIAL -->
-    <!-- END: CONTACT FORM PARTIAL -->
   </main>
 
   <!-- START: FOOTER PARTIAL -->
@@ -702,6 +962,10 @@
     </div>
   </dialog>
   <!-- END: FOOTER PARTIAL -->
+
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/accordion.js" defer></script>
+  <script src="/assets/js/carousel.js" defer></script>
+  <script src="/assets/js/form.js" defer></script>
 </body>
 </html>
-

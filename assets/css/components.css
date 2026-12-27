@@ -700,6 +700,7 @@
 .carousel-btn:hover {
   background-color: var(--color-primary);
   border-color: var(--color-primary);
+  color: var(--color-white);
   transform: scale(1.04);
 }
 

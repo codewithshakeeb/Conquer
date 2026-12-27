@@ -3270,6 +3270,130 @@
   border-color: rgba(255, 255, 255, 0.2);
 }
 
+/* ==========================================================================
+   /services/branding-agency — 13-Section Lounge Lizard Parity
+   ========================================================================== */
+.branding-hero-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .branding-hero-split {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+}
+
+.brand-specimen-card {
+  border-radius: 20px;
+  background-color: #2b2b30;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: clamp(24px, 4vw, 36px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.brand-specimen-swatches {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.brand-swatch {
+  border-radius: 12px;
+  padding: 18px 12px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.strategy-counter {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--color-primary);
+  min-width: 56px;
+  text-align: center;
+}
+
+.process-tint-band {
+  background-color: #f3edf8;
+  padding-block: var(--pad-y-section);
+}
+
+.process-stage-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 50px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.comparison-card--purple {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.comparison-card--purple h3,
+.comparison-card--purple p,
+.comparison-card--purple li {
+  color: var(--color-white);
+}
+
+.comparison-card--purple .comparison-list li {
+  border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+.partner-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: var(--space-8);
+}
+
+.partner-badge-pill {
+  min-height: 54px;
+  padding: 12px 26px;
+  border-radius: 50px;
+  background-color: var(--color-surface-light);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-heading-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.branding-faq-band {
+  background-color: var(--color-surface-light);
+  padding-block: var(--pad-y-section);
+}
+
+.pre-footer-cta-band {
+  background-color: var(--color-white);
+  padding-block: var(--pad-y-section);
+  text-align: center;
+}
+
 /* Native <dialog> Video Modal */
 .video-dialog {
   width: min(92vw, 900px);

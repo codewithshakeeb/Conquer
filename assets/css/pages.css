@@ -2594,14 +2594,53 @@
   overflow: hidden;
 }
 
-.featured-work-slider {
+.featured-work-band .container {
   overflow: hidden;
-  margin-top: var(--space-8);
 }
 
-.featured-work-track {
+.featured-work-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.featured-work-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fw-arrow-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+.fw-arrow-btn:hover:not(:disabled) {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.fw-arrow-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.featured-work-slider {
   display: flex;
   gap: 28px;
+  margin-top: var(--space-8);
   transition: transform var(--duration-slow) var(--ease-out);
 }
 
@@ -2622,15 +2661,10 @@
   }
 }
 
-.featured-work-card__media {
-  position: relative;
-  min-height: 300px;
-  background-color: #141417;
-}
-
-.featured-work-card__media img {
+.featured-work-card img {
   width: 100%;
   height: 100%;
+  min-height: 280px;
   object-fit: cover;
 }
 
@@ -2640,6 +2674,33 @@
   flex-direction: column;
   justify-content: center;
   gap: 14px;
+}
+
+.featured-work-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.fw-play-btn {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50px;
+  padding: 10px 20px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+
+.fw-play-btn:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-1px);
 }
 
 /* Section 8: Challenges / Pain Points (#F1F1F1) */
@@ -2719,8 +2780,86 @@
 }
 
 .why-choose-card p {
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.88);
   margin: 0;
+}
+
+.why-choose-card .why-card__num {
+  color: var(--color-primary-text-on-dark);
+  font-weight: 800;
+  opacity: 1;
+}
+
+/* Dark-surface eyebrow contrast & inline link arrow */
+.results-showcase-band .eyebrow,
+.featured-work-band .eyebrow,
+.credentials-band .eyebrow,
+.branding-hero .eyebrow,
+.section--dark .eyebrow {
+  color: var(--color-primary-text-on-dark);
+}
+
+.results-showcase-band .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* Section 11: Our Partners Horizontal Row */
+.partners-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px 36px;
+  flex-wrap: wrap;
+  margin-top: var(--space-8);
+}
+
+.partner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-white);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 18px;
+  opacity: 0.92;
+  transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+
+.partner-badge:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.partner-badge img {
+  width: 28px;
+  height: 28px;
+  filter: brightness(0) invert(1);
+}
+
+/* Section 5: Light Metrics Balanced Grid */
+.metrics-grid--light {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.metrics-grid--light .metric-card {
+  flex: 1 1 155px;
+  background-color: var(--color-surface-light);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 24px 20px;
+}
+
+.metrics-grid--light .metric-card__value {
+  color: var(--color-primary);
+}
+
+.metrics-grid--light .metric-card__label {
+  color: var(--color-body-gray);
 }
 
 /* Section 12: Credentials Folder Tabs (#202020) */

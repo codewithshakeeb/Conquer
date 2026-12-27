@@ -315,7 +315,7 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-10);
-  align-items: start;
+  align-items: stretch;
 }
 
 @media (min-width: 960px) {
@@ -324,13 +324,14 @@
     gap: var(--space-16);
   }
   .process-split > div:first-child {
-    position: sticky;
-    top: 108px;
+    display: flex;
+    flex-direction: column;
   }
 }
 
 .process-preview-card {
-  margin-top: var(--space-8);
+  margin-top: var(--space-6);
+  flex: 1;
   border-radius: var(--radius-xl);
   background-color: var(--color-dark-bg);
   color: var(--color-white);
@@ -341,7 +342,8 @@
 }
 
 .process-preview-card__media {
-  aspect-ratio: 16 / 9;
+  flex: 1;
+  min-height: 220px;
   width: 100%;
   overflow: hidden;
   background-color: var(--color-dark-surface);
@@ -2655,13 +2657,15 @@
 
 .featured-work-slider {
   display: flex;
-  gap: 28px;
+  gap: 0;
+  width: 100%;
   margin-top: var(--space-8);
   transition: transform var(--duration-slow) var(--ease-out);
 }
 
 .featured-work-card {
   flex: 0 0 100%;
+  width: 100%;
   border-radius: 24px;
   background-color: #2a2a2e;
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -2672,9 +2676,18 @@
 
 @media (min-width: 860px) {
   .featured-work-card {
-    flex: 0 0 calc(86% - 14px);
-    grid-template-columns: 1.15fr 0.85fr;
+    flex: 0 0 100%;
+    width: 100%;
+    grid-template-columns: 1.25fr 1fr;
   }
+}
+
+.featured-work-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: var(--space-6);
 }
 
 .featured-work-card img {
@@ -2822,36 +2835,61 @@
   white-space: nowrap;
 }
 
-/* Section 11: Our Partners Horizontal Row */
-.partners-grid {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px 36px;
-  flex-wrap: wrap;
+/* Section 11: Our Partners Smooth Infinite Marquee */
+.partners-marquee {
+  position: relative;
+  overflow: hidden;
   margin-top: var(--space-8);
+  padding-block: 16px;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
 }
 
-.partner-badge {
+.partners-marquee__track {
+  display: flex;
+  align-items: center;
+  gap: clamp(48px, 6vw, 88px);
+  width: max-content;
+  animation: partners-scroll 28s linear infinite;
+}
+
+.partners-marquee:hover .partners-marquee__track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partners-marquee__track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+  }
+}
+
+.partner-logo-item {
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   color: var(--color-white);
-  font-family: var(--font-ui);
-  font-weight: 700;
-  font-size: 18px;
-  opacity: 0.92;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  opacity: 0.94;
   transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
 }
 
-.partner-badge:hover {
+.partner-logo-item:hover {
   opacity: 1;
-  transform: translateY(-2px);
+  transform: scale(1.04);
 }
 
-.partner-badge img {
-  width: 28px;
-  height: 28px;
+.partner-logo-item img,
+.partner-logo-item svg {
+  height: 38px;
+  width: auto;
+  display: block;
 }
 
 /* Section 5: Light Metrics Balanced Grid */
@@ -2900,38 +2938,164 @@
 }
 
 .cred-tab {
-  border-radius: 20px 20px 0 0;
-  padding: 20px 26px;
+  border-radius: 16px 16px 0 0;
+  padding: 18px 26px;
   border: 0;
-  background-color: #2f2f35;
-  color: rgba(255, 255, 255, 0.8);
+  border-top: 3px solid transparent;
+  background-color: #2c2c32;
+  color: rgba(255, 255, 255, 0.78);
   font-family: var(--font-ui);
   font-size: 16px;
   font-weight: 700;
-  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+.cred-tab:hover {
+  color: var(--color-white);
+  background-color: #36363e;
 }
 
 .cred-tab.is-active,
 .cred-tab[aria-selected="true"] {
   background-color: var(--color-white);
   color: var(--color-heading-dark);
+  border-top-color: var(--color-primary);
+  box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.14);
 }
 
 .cred-panel-wrap {
   background-color: var(--color-white);
   color: var(--color-heading-dark);
   border-radius: 0 20px 20px 20px;
-  padding: clamp(24px, 4vw, 44px);
+  padding: clamp(24px, 3.5vw, 38px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+}
+
+.cred-panel {
+  animation: credFade 240ms var(--ease-out);
+}
+
+@keyframes credFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .cred-panel[hidden] {
   display: none;
 }
 
-/* Section 13: Our Clients (#F1F1F1 Light Gray with Dark-Inverted Logos) */
+.cred-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 860px) {
+  .cred-cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.cred-card {
+  background-color: #f7f4fb;
+  border: 1px solid rgba(52, 14, 89, 0.12);
+  border-radius: 16px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.cred-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(52, 14, 89, 0.08);
+}
+
+.cred-quote-mark {
+  font-family: Georgia, serif;
+  font-size: 48px;
+  line-height: 0.7;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+.cred-tag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 50px;
+  background-color: rgba(52, 14, 89, 0.1);
+  color: var(--color-primary);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cred-card__title {
+  font-size: 19px;
+  color: var(--color-heading-dark);
+  margin: 0;
+}
+
+.cred-card__copy {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--color-body-gray);
+  margin: 0;
+  flex: 1;
+}
+
+.cred-card__meta {
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--color-heading-dark);
+  padding-top: 10px;
+  border-top: 1px solid rgba(52, 14, 89, 0.1);
+}
+
+.cred-badge-tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 15px;
+  display: grid;
+  place-items: center;
+}
+
+.cred-card__link {
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* Section 13: Our Clients (#F1F1F1 Light Gray with Larger Dark-Inverted Logos) */
 .clients-light-band {
   background-color: var(--color-surface-light);
   padding-block: 80px;
+}
+
+.clients-light-band .logo-wall-header {
+  align-items: flex-end;
+}
+
+.btn--clients-list {
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
 }
 
 .clients-light-h2 {
@@ -2944,12 +3108,53 @@
   text-transform: uppercase;
 }
 
+.clients-light-band .clients-marquee__track {
+  gap: clamp(44px, 5vw, 72px);
+}
+
+.clients-light-band .clients-marquee__item {
+  height: 68px;
+  padding: 0;
+}
+
 .clients-light-band .clients-marquee__item img {
-  filter: brightness(0) opacity(0.82);
+  height: 60px;
+  width: auto;
+  max-width: 170px;
+  object-fit: contain;
+  filter: brightness(0) opacity(0.84);
 }
 
 .clients-light-band .clients-marquee__item:hover img {
   filter: brightness(0) opacity(1);
+}
+
+/* Global #340e59 Surface Contrast Safeguards */
+.hero-split__left,
+.dm-bridge-band,
+.why-choose-band,
+.lead-band,
+.section--primary-band {
+  color: var(--color-white);
+}
+
+.hero-split__left h1,
+.hero-split__left h2,
+.hero-split__left h3,
+.dm-bridge-band h2,
+.dm-bridge-band h3,
+.why-choose-band h2,
+.why-choose-band h3,
+.lead-band h2,
+.lead-band h3,
+.section--primary-band h2,
+.section--primary-band h3 {
+  color: var(--color-white);
+}
+
+.dm-bridge-card,
+.why-choose-card {
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 /* Native <dialog> Video Modal */

@@ -409,29 +409,38 @@
   go(0);
 })();
 
-// 11. Featured Work Carousel (Section 7)
+// 11. Featured Work Carousel (Section 7 — 1 Full Slide at a Time)
 (() => {
   'use strict';
 
   const track = document.querySelector('[data-fw-track]');
   const prevBtn = document.querySelector('[data-fw-prev]');
   const nextBtn = document.querySelector('[data-fw-next]');
+  const dots = Array.from(document.querySelectorAll('[data-fw-dot]'));
   if (!track) return;
 
   const slides = Array.from(track.children);
   let current = 0;
 
-  const update = () => {
-    const stepPct = window.innerWidth >= 860 ? 86 : 100;
-    track.style.transform = `translateX(-${current * stepPct}%)`;
+  const update = (idx = current) => {
+    current = Math.max(0, Math.min(idx, slides.length - 1));
+    track.style.transform = `translateX(-${current * 100}%)`;
     if (prevBtn) prevBtn.disabled = current === 0;
     if (nextBtn) nextBtn.disabled = current >= slides.length - 1;
+    dots.forEach((d, i) => {
+      const isAct = i === current;
+      d.classList.toggle('is-active', isAct);
+      d.setAttribute('aria-selected', isAct ? 'true' : 'false');
+    });
   };
 
-  if (prevBtn) prevBtn.addEventListener('click', () => { if (current > 0) { current -= 1; update(); } });
-  if (nextBtn) nextBtn.addEventListener('click', () => { if (current < slides.length - 1) { current += 1; update(); } });
-  window.addEventListener('resize', update);
-  update();
+  if (prevBtn) prevBtn.addEventListener('click', () => update(current - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => update(current + 1));
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => update(Number(dot.dataset.fwDot || 0)));
+  });
+  window.addEventListener('resize', () => update(current));
+  update(0);
 })();
 
 // 12. Credentials Folder Tabs (Section 12)

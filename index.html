@@ -634,6 +634,15 @@
             </div>
           </article>
         </div>
+
+        <div class="featured-work-dots" role="tablist" aria-label="Featured Work Slides">
+          <button type="button" class="results-dot is-active" data-fw-dot="0" aria-label="Featured project 1"></button>
+          <button type="button" class="results-dot" data-fw-dot="1" aria-label="Featured project 2"></button>
+          <button type="button" class="results-dot" data-fw-dot="2" aria-label="Featured project 3"></button>
+          <button type="button" class="results-dot" data-fw-dot="3" aria-label="Featured project 4"></button>
+          <button type="button" class="results-dot" data-fw-dot="4" aria-label="Featured project 5"></button>
+          <button type="button" class="results-dot" data-fw-dot="5" aria-label="Featured project 6"></button>
+        </div>
       </div>
     </section>
 
@@ -849,30 +858,73 @@
           <button type="button" class="btn btn--primary" data-open-proposal>Request Partnership</button>
         </div>
 
-        <div class="partners-grid" aria-label="Technology Partners">
-          <div class="partner-badge">
-            <img src="https://cdn.simpleicons.org/shopify/ffffff" alt="Shopify Partner" width="28" height="28" loading="lazy" decoding="async">
-            <span>Shopify</span>
-          </div>
-          <div class="partner-badge">
-            <img src="https://cdn.simpleicons.org/semrush/ffffff" alt="Semrush Agency Partner" width="28" height="28" loading="lazy" decoding="async">
-            <span>Semrush</span>
-          </div>
-          <div class="partner-badge">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M10.02 4.5a4.5 4.5 0 0 1 4.19 2.86 3.75 3.75 0 0 1 4.96 1.78A3.5 3.5 0 0 1 20.5 16H6.25a4.25 4.25 0 0 1-.82-8.42A4.5 4.5 0 0 1 10.02 4.5z"/></svg>
-            <span>Salesforce</span>
-          </div>
-          <div class="partner-badge">
-            <img src="https://cdn.simpleicons.org/google/ffffff" alt="Google Partner" width="28" height="28" loading="lazy" decoding="async">
-            <span>Google</span>
-          </div>
-          <div class="partner-badge">
-            <img src="https://cdn.simpleicons.org/hubspot/ffffff" alt="HubSpot Solutions Partner" width="28" height="28" loading="lazy" decoding="async">
-            <span>HubSpot</span>
-          </div>
-          <div class="partner-badge">
-            <img src="https://cdn.simpleicons.org/wordpress/ffffff" alt="WordPress Enterprise" width="28" height="28" loading="lazy" decoding="async">
-            <span>WordPress</span>
+        <div class="partners-marquee" aria-label="Technology Partners">
+          <div class="partners-marquee__track">
+            <!-- Set 1 -->
+            <div class="partner-logo-item" aria-label="Shopify">
+              <img src="https://cdn.simpleicons.org/shopify/95BF47" alt="Shopify Partner" width="38" height="38" decoding="async">
+              <span>Shopify</span>
+            </div>
+            <div class="partner-logo-item" aria-label="Semrush">
+              <img src="https://cdn.simpleicons.org/semrush/FF642D" alt="Semrush Agency Partner" width="38" height="38" decoding="async">
+              <span>Semrush</span>
+            </div>
+            <div class="partner-logo-item" aria-label="Salesforce">
+              <svg width="44" height="32" viewBox="0 0 44 32" fill="none" aria-hidden="true">
+                <path d="M18.3 4.8A8.2 8.2 0 0 1 26 9.9a6.8 6.8 0 0 1 9 3.2A6.2 6.2 0 0 1 37.5 25H11.4a7.6 7.6 0 0 1-1.5-15.05A8.2 8.2 0 0 1 18.3 4.8Z" fill="#00A1E0"/>
+              </svg>
+              <span>Salesforce</span>
+            </div>
+            <div class="partner-logo-item" aria-label="Google">
+              <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21.8 12.23c0-.72-.06-1.42-.18-2.09H12v3.96h5.49a4.7 4.7 0 0 1-2.04 3.08v2.56h3.3c1.93-1.78 3.05-4.4 3.05-7.51z" fill="#4285F4"/>
+                <path d="M12 22c2.76 0 5.07-.91 6.76-2.47l-3.3-2.56c-.91.61-2.08.98-3.46.98-2.66 0-4.91-1.8-5.71-4.21H2.88v2.64A10 10 0 0 0 12 22z" fill="#34A853"/>
+                <path d="M6.29 13.74A6.01 6.01 0 0 1 5.97 12c0-.6.11-1.19.32-1.74V7.62H2.88A10 10 0 0 0 2 12c0 1.61.39 3.14 1.08 4.38l3.21-2.64z" fill="#FBBC05"/>
+                <path d="M12 6.05c1.5 0 2.85.52 3.91 1.53l2.93-2.93C17.06 2.99 14.76 2 12 2A10 10 0 0 0 2.88 7.62l3.41 2.64C7.09 7.85 9.34 6.05 12 6.05z" fill="#EA4335"/>
+              </svg>
+              <span>Google Partner</span>
+            </div>
+            <div class="partner-logo-item" aria-label="HubSpot">
+              <img src="https://cdn.simpleicons.org/hubspot/FF7A59" alt="HubSpot Solutions Partner" width="38" height="38" decoding="async">
+              <span>HubSpot</span>
+            </div>
+            <div class="partner-logo-item" aria-label="WordPress">
+              <img src="https://cdn.simpleicons.org/wordpress/ffffff" alt="WordPress Enterprise" width="38" height="38" decoding="async">
+              <span>WordPress</span>
+            </div>
+
+            <!-- Set 2 (Seamless Loop) -->
+            <div class="partner-logo-item" aria-hidden="true">
+              <img src="https://cdn.simpleicons.org/shopify/95BF47" alt="" width="38" height="38" decoding="async">
+              <span>Shopify</span>
+            </div>
+            <div class="partner-logo-item" aria-hidden="true">
+              <img src="https://cdn.simpleicons.org/semrush/FF642D" alt="" width="38" height="38" decoding="async">
+              <span>Semrush</span>
+            </div>
+            <div class="partner-logo-item" aria-hidden="true">
+              <svg width="44" height="32" viewBox="0 0 44 32" fill="none" aria-hidden="true">
+                <path d="M18.3 4.8A8.2 8.2 0 0 1 26 9.9a6.8 6.8 0 0 1 9 3.2A6.2 6.2 0 0 1 37.5 25H11.4a7.6 7.6 0 0 1-1.5-15.05A8.2 8.2 0 0 1 18.3 4.8Z" fill="#00A1E0"/>
+              </svg>
+              <span>Salesforce</span>
+            </div>
+            <div class="partner-logo-item" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21.8 12.23c0-.72-.06-1.42-.18-2.09H12v3.96h5.49a4.7 4.7 0 0 1-2.04 3.08v2.56h3.3c1.93-1.78 3.05-4.4 3.05-7.51z" fill="#4285F4"/>
+                <path d="M12 22c2.76 0 5.07-.91 6.76-2.47l-3.3-2.56c-.91.61-2.08.98-3.46.98-2.66 0-4.91-1.8-5.71-4.21H2.88v2.64A10 10 0 0 0 12 22z" fill="#34A853"/>
+                <path d="M6.29 13.74A6.01 6.01 0 0 1 5.97 12c0-.6.11-1.19.32-1.74V7.62H2.88A10 10 0 0 0 2 12c0 1.61.39 3.14 1.08 4.38l3.21-2.64z" fill="#FBBC05"/>
+                <path d="M12 6.05c1.5 0 2.85.52 3.91 1.53l2.93-2.93C17.06 2.99 14.76 2 12 2A10 10 0 0 0 2.88 7.62l3.41 2.64C7.09 7.85 9.34 6.05 12 6.05z" fill="#EA4335"/>
+              </svg>
+              <span>Google Partner</span>
+            </div>
+            <div class="partner-logo-item" aria-hidden="true">
+              <img src="https://cdn.simpleicons.org/hubspot/FF7A59" alt="" width="38" height="38" decoding="async">
+              <span>HubSpot</span>
+            </div>
+            <div class="partner-logo-item" aria-hidden="true">
+              <img src="https://cdn.simpleicons.org/wordpress/ffffff" alt="" width="38" height="38" decoding="async">
+              <span>WordPress</span>
+            </div>
           </div>
         </div>
       </div>
@@ -900,63 +952,75 @@
         <div class="cred-panel-wrap">
           <div class="cred-panel" data-cred-panel="testimonials" role="tabpanel">
             <!-- PLACEHOLDER: Replace with verified Conquer 360 client testimonials, names, and roles -->
-            <div class="why-grid" style="margin: 0;">
-              <article class="why-card">
-                <span class="eyebrow">Verified Client Slot 01</span>
-                <h3 class="why-card__title">Client Testimonial Pending</h3>
-                <p>Structured space reserved for verified Conquer 360 client quote, executive name, company, and measurable campaign outcome.</p>
+            <div class="cred-cards-grid">
+              <article class="cred-card cred-card--quote">
+                <span class="cred-quote-mark" aria-hidden="true">&ldquo;</span>
+                <span class="cred-tag">B2B SaaS &bull; +94% Pipeline</span>
+                <h3 class="cred-card__title">Client Testimonial Slot 01</h3>
+                <p class="cred-card__copy">Reserved for verified Conquer 360 executive client quote detailing brand repositioning, web conversion lift, and measurable pipeline growth.</p>
+                <div class="cred-card__meta">Executive Name &bull; Title, Company</div>
               </article>
-              <article class="why-card">
-                <span class="eyebrow">Verified Client Slot 02</span>
-                <h3 class="why-card__title">Client Testimonial Pending</h3>
-                <p>Structured space reserved for verified Conquer 360 client quote, executive name, company, and measurable web redesign impact.</p>
+              <article class="cred-card cred-card--quote">
+                <span class="cred-quote-mark" aria-hidden="true">&ldquo;</span>
+                <span class="cred-tag">E-Commerce &bull; +310% ROAS</span>
+                <h3 class="cred-card__title">Client Testimonial Slot 02</h3>
+                <p class="cred-card__copy">Reserved for verified Conquer 360 commerce client quote covering storefront redesign, checkout optimization, and paid social scaling.</p>
+                <div class="cred-card__meta">Executive Name &bull; Title, Company</div>
               </article>
-              <article class="why-card">
-                <span class="eyebrow">Verified Client Slot 03</span>
-                <h3 class="why-card__title">Client Testimonial Pending</h3>
-                <p>Structured space reserved for verified Conquer 360 client quote, executive name, company, and ongoing growth partnership review.</p>
+              <article class="cred-card cred-card--quote">
+                <span class="cred-quote-mark" aria-hidden="true">&ldquo;</span>
+                <span class="cred-tag">Enterprise &bull; 3.8x Organic</span>
+                <h3 class="cred-card__title">Client Testimonial Slot 03</h3>
+                <p class="cred-card__copy">Reserved for verified Conquer 360 partner review highlighting technical SEO, AI Search (GEO), and long-term strategic collaboration.</p>
+                <div class="cred-card__meta">Executive Name &bull; Title, Company</div>
               </article>
             </div>
           </div>
 
           <div class="cred-panel" data-cred-panel="awards" role="tabpanel" hidden>
             <!-- PLACEHOLDER: Replace with verified Conquer 360 awards, certifications, and recognition -->
-            <div class="why-grid" style="margin: 0;">
-              <article class="why-card">
-                <span class="eyebrow">Recognition Slot 01</span>
-                <h3 class="why-card__title">Award / Certification</h3>
-                <p>Reserved for verified Conquer 360 design, web engineering, or marketing agency recognition.</p>
+            <div class="cred-cards-grid">
+              <article class="cred-card cred-card--award">
+                <div class="cred-badge-tile" aria-hidden="true">01</div>
+                <span class="cred-tag">Design &amp; UX</span>
+                <h3 class="cred-card__title">Agency Design Recognition</h3>
+                <p class="cred-card__copy">Reserved for verified Conquer 360 web design, brand identity, and conversion UX industry awards.</p>
               </article>
-              <article class="why-card">
-                <span class="eyebrow">Recognition Slot 02</span>
-                <h3 class="why-card__title">Partner Distinction</h3>
-                <p>Reserved for verified platform partner status and performance marketing credentials.</p>
+              <article class="cred-card cred-card--award">
+                <div class="cred-badge-tile" aria-hidden="true">02</div>
+                <span class="cred-tag">Platform Partner</span>
+                <h3 class="cred-card__title">Certified Partner Tier</h3>
+                <p class="cred-card__copy">Reserved for verified platform partner credentials across Google, Shopify, HubSpot, and Semrush.</p>
               </article>
-              <article class="why-card">
-                <span class="eyebrow">Recognition Slot 03</span>
-                <h3 class="why-card__title">Client Rating</h3>
-                <p>Reserved for verified third-party agency review badge and client satisfaction score.</p>
+              <article class="cred-card cred-card--award">
+                <div class="cred-badge-tile" aria-hidden="true">03</div>
+                <span class="cred-tag">Client Satisfaction</span>
+                <h3 class="cred-card__title">Verified Review Distinction</h3>
+                <p class="cred-card__copy">Reserved for verified third-party agency rating badge and client satisfaction benchmark.</p>
               </article>
             </div>
           </div>
 
           <div class="cred-panel" data-cred-panel="contributions" role="tabpanel" hidden>
             <!-- PLACEHOLDER: Replace with verified Conquer 360 speaking, publications, and thought leadership -->
-            <div class="why-grid" style="margin: 0;">
-              <article class="why-card">
-                <span class="eyebrow">Thought Leadership 01</span>
-                <h3 class="why-card__title">AI Search &amp; GEO Playbook</h3>
-                <p>Conquer 360 research frameworks on technical schema, structured content, and generative search visibility.</p>
+            <div class="cred-cards-grid">
+              <article class="cred-card cred-card--pub">
+                <span class="cred-tag">Research &bull; AEO / GEO</span>
+                <h3 class="cred-card__title">AI Search &amp; GEO Playbook</h3>
+                <p class="cred-card__copy">Conquer 360 research frameworks on technical schema, structured entity data, and generative search citations.</p>
+                <a href="/insights" class="cred-card__link">Read Insights &rarr;</a>
               </article>
-              <article class="why-card">
-                <span class="eyebrow">Thought Leadership 02</span>
-                <h3 class="why-card__title">Conversion Architecture</h3>
-                <p>Published guidance on reducing buyer friction, Core Web Vitals speed, and B2B pipeline UX.</p>
+              <article class="cred-card cred-card--pub">
+                <span class="cred-tag">Engineering &bull; Speed</span>
+                <h3 class="cred-card__title">Conversion Architecture</h3>
+                <p class="cred-card__copy">Published guidance on eliminating buyer friction, Core Web Vitals performance, and B2B lead velocity.</p>
+                <a href="/insights" class="cred-card__link">Read Insights &rarr;</a>
               </article>
-              <article class="why-card">
-                <span class="eyebrow">Thought Leadership 03</span>
-                <h3 class="why-card__title">Brand Systems</h3>
-                <p>Practical frameworks uniting executive positioning with scalable multi-channel design tokens.</p>
+              <article class="cred-card cred-card--pub">
+                <span class="cred-tag">Strategy &bull; Identity</span>
+                <h3 class="cred-card__title">Scalable Brand Systems</h3>
+                <p class="cred-card__copy">Practical frameworks uniting executive positioning with multi-channel design tokens and brand guidelines.</p>
+                <a href="/insights" class="cred-card__link">Read Insights &rarr;</a>
               </article>
             </div>
           </div>
@@ -973,7 +1037,7 @@
             <h2 class="clients-light-h2" id="clients-heading">OUR CLIENTS</h2>
             <p class="section-lead" style="margin-top: var(--space-3);">Ambitious brands and enterprise teams across SaaS, commerce, healthcare, and finance.</p>
           </div>
-          <a href="/clients" class="btn btn--primary">View Full List</a>
+          <a href="/clients" class="btn btn--primary btn--clients-list">View Full List &rarr;</a>
         </div>
       </div>
 
@@ -1054,54 +1118,7 @@
       </div>
     </section>
 
-    <!-- SECTION 14: Latest Insights (#FFFFFF) -->
-    <section class="section" id="latest-insights" aria-labelledby="insights-heading">
-      <div class="container">
-        <div class="logo-wall-header">
-          <div>
-            <span class="eyebrow">Editorial</span>
-            <h2 class="section-heading section-heading--major" id="insights-heading" style="color: var(--color-heading-dark);">
-              Latest Insights
-            </h2>
-          </div>
-          <a href="/insights" class="btn btn--primary">View All Articles</a>
-        </div>
-
-        <div class="insights-grid-3">
-          <article class="insight-card">
-            <a href="/insights" class="insight-card__media">
-              <img src="/assets/images/process-01.jpg" alt="AI Search and Generative Engine Optimization" width="600" height="360" loading="lazy">
-            </a>
-            <div class="insight-card__body">
-              <span class="insight-card__meta">SEO &amp; AI Search &bull; 6 min read</span>
-              <h3 class="insight-card__title"><a href="/insights">How to Structure Your Website for AI Search &amp; GEO Citations</a></h3>
-            </div>
-          </article>
-
-          <article class="insight-card">
-            <a href="/insights" class="insight-card__media">
-              <img src="/assets/images/brand-guidelines-book.jpg" alt="Brand Positioning and Visual Systems" width="600" height="360" loading="lazy">
-            </a>
-            <div class="insight-card__body">
-              <span class="insight-card__meta">Branding &bull; 5 min read</span>
-              <h3 class="insight-card__title"><a href="/insights">Why Brand Consistency Multiplies Paid &amp; Organic Conversion</a></h3>
-            </div>
-          </article>
-
-          <article class="insight-card">
-            <a href="/insights" class="insight-card__media">
-              <img src="/assets/images/process-04.jpg" alt="High-Converting Web Architecture" width="600" height="360" loading="lazy">
-            </a>
-            <div class="insight-card__body">
-              <span class="insight-card__meta">Web Architecture &bull; 7 min read</span>
-              <h3 class="insight-card__title"><a href="/insights">Zero-Bloat Engineering: Turning Core Web Vitals Into Revenue</a></h3>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 15: Let's Talk Form (#lets-talk, #340e59 Primary Purple) -->
+    <!-- SECTION 14: Let's Talk Form (#lets-talk, #340e59 Primary Purple) -->
     <!-- START: LEAD FORM PARTIAL -->
     <section class="lead-band" id="lets-talk" aria-labelledby="lets-talk-heading">
       <div class="container lead-grid">

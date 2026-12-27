@@ -2246,3 +2246,38 @@
   color: var(--color-white);
   margin-bottom: var(--space-4);
 }
+
+/* ==========================================================================
+   Dark OUR CLIENTS Band (#0F0F12) — High-Contrast White Logos
+   ========================================================================== */
+.clients-dark-band {
+  background-color: var(--color-surface-dark);
+  color: var(--color-white);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.clients-dark-band .logo-badge {
+  background-color: #1A1A20;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--color-white);
+  filter: none;
+  opacity: 0.92;
+}
+
+.clients-dark-band .logo-badge:hover {
+  border-color: var(--color-primary-text-on-dark);
+  background-color: #241932;
+  color: var(--color-white);
+  opacity: 1;
+}
+
+.clients-dark-band .logo-badge img {
+  max-height: 36px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1) opacity(0.92);
+}
+
+.clients-dark-band .logo-badge:hover img {
+  filter: brightness(0) invert(1) opacity(1);
+}

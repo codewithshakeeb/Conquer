@@ -805,6 +805,40 @@
   text-decoration: underline;
 }
 
+.lead-band .container,
+.lead-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+.lets-talk__watermark {
+  position: absolute;
+  right: -8%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(380px, 48vw, 680px);
+  height: auto;
+  color: rgba(255, 255, 255, 0.07);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.lets-talk__watermark svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 767px) {
+  .lets-talk__watermark {
+    width: 320px;
+    right: -60px;
+    top: 10%;
+    transform: none;
+  }
+}
+
 .lead-section__watermark {
   position: absolute;
   left: 50%;
@@ -813,17 +847,22 @@
   width: clamp(320px, 42vw, 560px);
   height: clamp(320px, 42vw, 560px);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(17, 17, 17, 0.14) 0%, rgba(17, 17, 17, 0.04) 72%, transparent 73%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 72%, transparent 73%);
   display: grid;
   place-items: center;
   pointer-events: none;
+  user-select: none;
   z-index: 0;
 }
 
 .lead-section__watermark svg {
   width: 62%;
   height: 62%;
-  opacity: 0.16;
+  opacity: 0.08;
+}
+
+.lead-section__watermark svg path {
+  fill: #ffffff;
 }
 
 .lead-grid {

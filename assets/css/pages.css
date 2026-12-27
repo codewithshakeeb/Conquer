@@ -2281,3 +2281,55 @@
 .clients-dark-band .logo-badge:hover img {
   filter: brightness(0) invert(1) opacity(1);
 }
+
+.clients-marquee {
+  position: relative;
+  overflow: hidden;
+  margin-block: var(--space-8);
+  padding-block: var(--space-4);
+  mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.clients-marquee__track {
+  display: flex;
+  align-items: center;
+  gap: clamp(2.25rem, 4.5vw, 4rem);
+  width: max-content;
+  animation: partners-scroll 55s linear infinite;
+}
+
+.clients-marquee:hover .clients-marquee__track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clients-marquee__track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+  }
+}
+
+.clients-marquee__item {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+}
+
+.clients-marquee__item img {
+  height: 44px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+  filter: brightness(0) invert(1) opacity(0.92);
+  transition: filter var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+
+.clients-marquee__item:hover img {
+  filter: brightness(0) invert(1) opacity(1);
+  transform: scale(1.06);
+}

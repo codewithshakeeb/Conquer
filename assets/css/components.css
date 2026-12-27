@@ -366,12 +366,6 @@
   flex-direction: column;
   gap: 4px;
 }
-  transition:
-    opacity var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out),
-    visibility var(--duration-fast) var(--ease-out);
-  z-index: var(--z-dropdown);
-}
 
 .nav-dropdown.is-open .nav-dropdown__menu {
   opacity: 1;
